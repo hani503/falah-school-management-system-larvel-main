@@ -1,35 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>School Dashboard</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-<link href="{{ asset('css/a.css') }}" rel="stylesheet">
+@extends('layout.app')
+
+@section('content')
+
+<h2>Dashboard</h2>
+
+@endsection
+
  
-</head>
-<body>
-<div class="app-shell">
-
-  <!-- Sidebar -->
-  <aside class="sidebar">
-    <div class="brand"><i class="bi bi-mortarboard-fill brand-mark me-2"></i>falah school</div>
-    <nav class="nav flex-column">
-      <a class="nav-link active" href="#"><i class="bi bi-grid-1x2"></i>Dashboard</a>
-      <a class="nav-link" href="#"><i class="bi bi-mortarboard"></i>Students</a>
-      <a class="nav-link" href="#"><i class="bi bi-easel"></i>Teachers</a>
-      <a class="nav-link" href="#"><i class="bi bi-person-check"></i>Attendance</a>
-      <a class="nav-link" href="#"><i class="bi bi-book"></i>Courses</a>
-      <a class="nav-link" href="#"><i class="bi bi-journal-text"></i>Exam</a>
-      <a class="nav-link" href="#"><i class="bi bi-cash-stack"></i>Payment</a>
-    </nav>
-    <nav class="nav flex-column nav-bottom">
-      <a class="nav-link" href="#"><i class="bi bi-gear"></i>Settings</a>
-      <a class="nav-link" href="#"><i class="bi bi-box-arrow-left"></i>Logout</a>
-    </nav>
-  </aside>
-
   <!-- Main -->
   <main class="app-content">
 
