@@ -17,7 +17,7 @@
     <div class="brand"><i class="bi bi-mortarboard-fill brand-mark me-2"></i>falah school</div>
     <nav class="nav flex-column">
       <a class="nav-link active" href="#"><i class="bi bi-grid-1x2"></i>Dashboard</a>
-      <a class="nav-link" href="#"><i class="bi bi-mortarboard"></i>Students</a>
+      <a class="nav-link" href="/student"><i class="bi bi-mortarboard"></i>Students</a>
       <a class="nav-link" href="#"><i class="bi bi-easel"></i>Teachers</a>
       <a class="nav-link" href="#"><i class="bi bi-person-check"></i>Attendance</a>
       <a class="nav-link" href="#"><i class="bi bi-book"></i>Courses</a>

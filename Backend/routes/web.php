@@ -8,3 +8,8 @@ Route::get('/', function () {
 Route::get('/super-admin', function () {
     return view('super-admin/super-admin');
 });
+
+
+Route::get('/student', function () {
+    return view('student/student');
+});
