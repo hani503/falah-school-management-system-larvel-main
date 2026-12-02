@@ -6,14 +6,15 @@
   <title>School Dashboard</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="css/a.css" rel="stylesheet">
+<link href="{{ asset('css/a.css') }}" rel="stylesheet">
+ 
 </head>
 <body>
 <div class="app-shell">
 
   <!-- Sidebar -->
   <aside class="sidebar">
-    <div class="brand"><i class="bi bi-mortarboard-fill brand-mark me-2"></i>SCHOOL</div>
+    <div class="brand"><i class="bi bi-mortarboard-fill brand-mark me-2"></i>falah school</div>
     <nav class="nav flex-column">
       <a class="nav-link active" href="#"><i class="bi bi-grid-1x2"></i>Dashboard</a>
       <a class="nav-link" href="#"><i class="bi bi-mortarboard"></i>Students</a>
