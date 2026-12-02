@@ -1,0 +1,288 @@
+/* =========================================================
+   School Dashboard Theme (extracted from screenshot)
+   Works with Bootstrap 5.3 — load AFTER bootstrap.css
+   Hex values are visual estimates from the image.
+   ========================================================= */
+
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+:root {
+  /* ---- Brand palette ---- */
+  --sc-slate:        #46566b;   /* sidebar, community card */
+  --sc-slate-dark:   #2f3b4d;   /* dark chart bars, selected date, ring */
+  --sc-navy-text:    #2b3a55;   /* headings, big numbers */
+  --sc-gold:         #edc47c;   /* chart bars, attendance ring */
+  --sc-cyan:         #2fb8e6;   /* today date, event dot, logo accent */
+  --sc-coral:        #f0956b;   /* "Expense" dot, year dropdown */
+  --sc-red:          #e5566a;   /* highlighted date, rank bars */
+  --sc-bg:           #eef2f7;   /* page background */
+  --sc-surface:      #ffffff;   /* cards */
+  --sc-surface-soft: #f6f8fb;   /* calendar panel, inner tiles */
+  --sc-border:       #e6ebf2;
+  --sc-muted:        #8a94a6;   /* labels, table headers */
+  --sc-sidebar-text: #dfe6ef;
+
+  --sc-radius-lg: 16px;   /* cards */
+  --sc-radius-md: 10px;   /* inputs, nav items, tiles */
+  --sc-radius-sm: 8px;    /* buttons */
+  --sc-shadow: 0 2px 10px rgba(70, 86, 107, 0.06);
+
+  /* ---- Bootstrap 5.3 variable overrides ---- */
+  --bs-font-sans-serif: "Plus Jakarta Sans", "Urbanist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --bs-body-font-family: var(--bs-font-sans-serif);
+  --bs-body-font-size: 0.875rem;
+  --bs-body-color: var(--sc-navy-text);
+  --bs-body-bg: var(--sc-bg);
+  --bs-heading-color: var(--sc-navy-text);
+  --bs-secondary-color: var(--sc-muted);
+  --bs-border-color: var(--sc-border);
+  --bs-border-radius: var(--sc-radius-md);
+  --bs-border-radius-lg: var(--sc-radius-lg);
+
+  --bs-primary: var(--sc-slate);
+  --bs-primary-rgb: 70, 86, 107;
+  --bs-secondary: var(--sc-gold);
+  --bs-secondary-rgb: 237, 196, 124;
+  --bs-info: var(--sc-cyan);
+  --bs-info-rgb: 47, 184, 230;
+  --bs-warning: var(--sc-coral);
+  --bs-warning-rgb: 240, 149, 107;
+  --bs-danger: var(--sc-red);
+  --bs-danger-rgb: 229, 86, 106;
+  --bs-dark: var(--sc-slate-dark);
+  --bs-dark-rgb: 47, 59, 77;
+  --bs-light: var(--sc-surface-soft);
+  --bs-light-rgb: 246, 248, 251;
+  --bs-link-color: var(--sc-slate);
+  --bs-link-hover-color: var(--sc-slate-dark);
+}
+
+body {
+  font-family: var(--bs-body-font-family);
+  background: var(--sc-bg);
+  color: var(--sc-navy-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 { font-weight: 700; color: var(--sc-navy-text); }
+.page-title   { font-size: 1.5rem;  font-weight: 700; }   /* "Dashboard" */
+.card-title   { font-size: 1rem;    font-weight: 600; }   /* "Total Earnings" */
+.stat-value   { font-size: 1.5rem;  font-weight: 700; }   /* 12478 */
+.stat-label   { font-size: 0.75rem; color: var(--sc-muted); }
+.text-muted   { color: var(--sc-muted) !important; }
+
+/* ---------- Layout ---------- */
+.app-shell   { display: flex; gap: 1rem; padding: 1rem; min-height: 100vh; }
+.app-content { flex: 1; display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  width: 190px;
+  flex-shrink: 0;
+  background: var(--sc-slate);
+  border-radius: var(--sc-radius-lg);
+  padding: 1.25rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  color: var(--sc-sidebar-text);
+}
+.sidebar .brand {
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #fff;
+  padding: 0 0.5rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  margin-bottom: 1.25rem;
+}
+.sidebar .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  margin-bottom: 0.35rem;
+  border-radius: var(--sc-radius-md);
+  color: var(--sc-sidebar-text);
+  font-weight: 500;
+  transition: background 0.15s, color 0.15s;
+}
+.sidebar .nav-link:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+.sidebar .nav-link.active {
+  background: #fff;
+  color: var(--sc-navy-text);
+  font-weight: 600;
+}
+.sidebar .nav-bottom { margin-top: auto; }
+
+/* ---------- Cards ---------- */
+.card,
+.sc-card {
+  background: var(--sc-surface);
+  border: 0;
+  border-radius: var(--sc-radius-lg);
+  box-shadow: var(--sc-shadow);
+}
+.card-body { padding: 1.25rem; }
+.card-header { background: transparent; border: 0; padding: 1rem 1.25rem 0; }
+
+/* Stat tile: soft icon bubble + label/value */
+.stat-card { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.25rem; }
+.stat-icon {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: var(--sc-surface-soft);
+  display: grid; place-items: center;
+}
+
+/* ---------- Top bar / search ---------- */
+.topbar { background: var(--sc-surface); border-radius: var(--sc-radius-lg); padding: 1rem 1.5rem; box-shadow: var(--sc-shadow); }
+.form-control, .form-select {
+  border: 1px solid var(--sc-border);
+  border-radius: var(--sc-radius-md);
+  font-size: 0.75rem;
+  color: var(--sc-navy-text);
+  background-color: var(--sc-surface);
+}
+.form-control::placeholder { color: var(--sc-muted); }
+.form-control:focus, .form-select:focus {
+  border-color: var(--sc-slate);
+  box-shadow: 0 0 0 0.2rem rgba(70, 86, 107, 0.15);
+}
+.badge-notify { background: var(--sc-red); color: #fff; font-size: 0.55rem; }
+
+/* ---------- Buttons ---------- */
+.btn { border-radius: var(--sc-radius-sm); font-weight: 600; font-size: 0.8125rem; }
+.btn-primary {
+  --bs-btn-bg: var(--sc-slate);
+  --bs-btn-border-color: var(--sc-slate);
+  --bs-btn-hover-bg: var(--sc-slate-dark);
+  --bs-btn-hover-border-color: var(--sc-slate-dark);
+  --bs-btn-active-bg: var(--sc-slate-dark);
+  --bs-btn-active-border-color: var(--sc-slate-dark);
+}
+.btn-light-card {                /* white "Explore now" button on dark card */
+  background: #fff; color: var(--sc-navy-text); border: 0;
+  padding: 0.55rem 1.25rem;
+}
+.btn-year {                      /* "2022 ⌄" dropdown */
+  background: #fef3ef;
+  color: var(--sc-coral);
+  border: 1px solid #f6c9b8;
+  border-radius: var(--sc-radius-sm);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8125rem;
+}
+
+/* ---------- Chart ---------- */
+.chart-legend-dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; margin-right: 0.35rem; }
+.dot-earnings { background: var(--sc-slate-dark); }
+.dot-expense  { background: var(--sc-coral); }
+.bar-earnings { background: var(--sc-slate-dark); border-radius: 3px; }
+.bar-expense  { background: var(--sc-gold);       border-radius: 3px; }
+.chart-grid   { border-color: #eef1f6; }  /* dashed horizontal grid lines */
+
+/* ---------- Tabs (Week / Month / Year) ---------- */
+.nav-tabs { border-bottom: 1px solid var(--sc-border); }
+.nav-tabs .nav-link { color: var(--sc-muted); border: 0; font-size: 0.75rem; padding: 0.4rem 0.9rem; }
+.nav-tabs .nav-link.active { color: var(--sc-navy-text); background: transparent; border-bottom: 2px solid var(--sc-slate); }
+
+/* ---------- Table (Top Performer) ---------- */
+.table { --bs-table-bg: transparent; font-size: 0.75rem; }
+.table > :not(caption) > * > * { padding: 0.8rem 0.5rem; border-color: var(--sc-border); }
+.table thead th { color: var(--sc-muted); font-weight: 500; font-size: 0.6875rem; }
+.rank-bar { height: 2px; background: var(--sc-red); border-radius: 2px; }
+.rank-text { color: var(--sc-red); font-weight: 600; font-size: 0.6875rem; }
+.avatar { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; }
+
+/* ---------- Calendar ---------- */
+.calendar { background: var(--sc-surface-soft); border-radius: var(--sc-radius-md); padding: 1rem; }
+.calendar .dow { color: var(--sc-muted); font-size: 0.625rem; text-transform: uppercase; }
+.calendar .day {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 0.75rem;
+}
+.calendar .day.today    { background: var(--sc-cyan);       color: #fff; }  /* 8  */
+.calendar .day.selected { background: var(--sc-slate-dark); color: #fff; }  /* 19 */
+.calendar .day.event    { background: var(--sc-red);        color: #fff; }  /* 27 */
+.event-chip {
+  background: var(--sc-surface-soft);
+  border-radius: var(--sc-radius-md);
+  padding: 0.6rem 0.8rem;
+  font-size: 0.6875rem;
+}
+.event-chip .date-dot-cyan { color: var(--sc-cyan); }
+.event-chip .date-dot-red  { color: var(--sc-red); }
+
+/* ---------- Attendance ring ---------- */
+.ring-outer { stroke: var(--sc-slate-dark); }
+.ring-inner { stroke: var(--sc-gold); }
+.stat-students { color: var(--sc-navy-text); font-weight: 700; font-size: 1.125rem; }
+.stat-teachers { color: var(--sc-gold);      font-weight: 700; font-size: 1.125rem; }
+
+/* ---------- Community promo card ---------- */
+.promo-card {
+  background: var(--sc-slate);
+  color: #fff;
+  border-radius: var(--sc-radius-lg);
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+.promo-card::after {          /* gold → cyan arc in the corner */
+  content: "";
+  position: absolute; right: -30px; bottom: -30px;
+  width: 110px; height: 110px;
+  border-radius: 50%;
+  border: 16px solid var(--sc-gold);
+  border-left-color: var(--sc-cyan);
+  border-bottom-color: var(--sc-cyan);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 991.98px) {
+  .app-shell { flex-direction: column; }
+  .sidebar   { width: 100%; }
+}
+
+/* =========================================================
+   Page-specific helpers (used by index.html)
+   ========================================================= */
+.sidebar .brand-mark { color: var(--sc-cyan); }
+.sidebar .nav-link i { font-size: 1.05rem; }
+.search-box { max-width: 420px; width: 100%; }
+.stat-icon i { font-size: 1.4rem; }
+.ic-cyan  { color: var(--sc-cyan); }
+.ic-gold  { color: var(--sc-gold); }
+.ic-coral { color: var(--sc-coral); }
+.ic-slate { color: var(--sc-slate); }
+
+.bar-chart { display: flex; height: 220px; }
+.bar-axis {
+  display: flex; flex-direction: column; justify-content: space-between;
+  font-size: 0.6875rem; color: var(--sc-muted); padding-right: 0.75rem; height: 200px;
+}
+.bar-plot { flex: 1; position: relative; }
+.bar-plot .grid-lines {
+  position: absolute; inset: 0 0 20px 0;
+  background: repeating-linear-gradient(to bottom, #eef1f6 0 1px, transparent 1px 20%);
+}
+.bar-groups { position: absolute; inset: 0; display: flex; justify-content: space-around; align-items: flex-end; }
+.bar-group  { display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+.bar-pair   { display: flex; align-items: flex-end; gap: 3px; height: 200px; }
+.bar-pair span { width: 7px; }
+.bar-label  { font-size: 0.6875rem; color: var(--sc-muted); height: 20px; line-height: 20px; }
+
+.avatar-initial {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: inline-grid; place-items: center;
+  background: var(--sc-slate); color: #fff; font-size: 0.625rem; font-weight: 700;
+}
+.rank-cell { min-width: 90px; }
+
+.calendar .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.35rem 0; justify-items: center; }
+.calendar .day { cursor: pointer; }
+.calendar .day:hover:not(.today):not(.selected):not(.event) { background: #e3e9f1; }
+.calendar .cal-head { font-size: 0.75rem; font-weight: 600; }
+.calendar .cal-head button { background: none; border: 0; color: var(--sc-muted); }
+
+.dots-menu { color: var(--sc-muted); letter-spacing: 2px; font-weight: 700; }
+.attendance-ring { width: 170px; height: 170px; }
