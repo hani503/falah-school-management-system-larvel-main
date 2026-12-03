@@ -99,3 +99,17 @@ $("#demoForm").addEventListener("submit", e => {
   $("#demoOk").classList.remove("d-none");
 });
 $("#year").textContent = new Date().getFullYear();
+
+const heroForm = $("#heroForm");
+if (heroForm) {
+  heroForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const demoEmail = $("#demoForm input[type='email']");
+    if (demoEmail) demoEmail.value = $("#heroEmail").value;
+    $("#demo").scrollIntoView({behavior: "smooth"});
+    setTimeout(() => {
+      const first = $("#demoForm input");
+      if (first) first.focus({preventScroll: true});
+    }, 600);
+  });
+}

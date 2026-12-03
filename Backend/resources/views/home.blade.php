@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Multi School ERP — Run your whole school from one place</title>
+  <title>Falah School Management System — Run your whole school from one place</title>
   <meta name="description" content="Admissions, attendance, fees, exams and parent communication in one smart school management platform.">
   <link rel="icon" href="{{ asset('assets/img/favicon.png') }}">
   <meta property="og:image" content="{{ asset('assets/img/og-image.png') }}">
@@ -14,48 +14,46 @@
 </head>
 <body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="90" tabindex="0">
 
-<nav class="navbar navbar-expand-lg navbar-home sticky-top" id="mainNav">
-  <div class="container">
-    <a class="brand-logo" href="#top"><img src="{{ asset('assets/img/logo.svg') }}" alt="Multi School ERP" data-ph="logo" onerror="this.replaceWith(Object.assign(document.createElement('span'),{innerHTML:'<i class=\'bi bi-mortarboard-fill\' style=\'color:var(--sc-cyan)\'></i> SCHOOL'}))"></a>
-    <button class="navbar-toggler border-0" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Toggle navigation"><i class="bi bi-list fs-3"></i></button>
-    <div class="collapse navbar-collapse" id="navMenu">
-      <ul class="navbar-nav mx-auto">
-        <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
-        <li class="nav-item"><a class="nav-link" href="#showcase">Product</a></li>
-        <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
-        <li class="nav-item"><a class="nav-link" href="#testimonials">Reviews</a></li>
-        <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
-      </ul>
-      <div class="d-flex gap-2">
-        <a href="{{ route('super-admin.dashboard') }}" class="btn btn-outline-slate btn-sm px-3">Login</a>
-        <a href="#demo" class="btn btn-primary btn-sm px-3">Free Demo</a>
-      </div>
-    </div>
-  </div>
-</nav>
+<header class="hero2" id="top">
+  <span class="blob blob-top"></span>
+  <div class="container position-relative">
 
-<header class="hero" id="top">
-  <div class="container">
-    <div class="row align-items-center g-5">
-      <div class="col-lg-6 reveal">
-        <span class="eyebrow"><i class="bi bi-stars me-1"></i>School management, simplified</span>
-        <h1 class="mb-3">Run your entire school from <span>one smart platform</span></h1>
-        <p class="lead mb-4">Admissions, attendance, fees, exams and parent communication — everything your school needs, working together.</p>
-        <div class="d-flex flex-wrap gap-2 mb-4">
-          <a href="#demo" class="btn btn-primary btn-lg">Book a free demo</a>
-          <a href="#showcase" class="btn btn-outline-slate btn-lg"><i class="bi bi-play-circle me-2"></i>See how it works</a>
-        </div>
-        <div class="hero-points">
-          <span><i class="bi bi-check-circle-fill"></i>No credit card</span>
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 py-4">
+      <nav class="pill-nav" id="mainNav">
+        <a class="active" href="#top">Home</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">About Us</a>
+        <a href="{{ route('super-admin.dashboard') }}">Login</a>
+      </nav>
+      <a class="brand-logo" href="#top"><img src="{{ asset('assets/img/logo.svg') }}" alt="" data-ph="logo" onerror="this.replaceWith(Object.assign(document.createElement('span'),{innerHTML:'<i class=\'bi bi-mortarboard-fill\' style=\'color:var(--sc-cyan)\'></i> SCHOOL'}))"><span class="brand-name">Falah School Management System</span></a>
+    </div>
+
+    <div class="row align-items-center g-4 pb-5">
+      <div class="col-lg-7 reveal">
+        <h1 class="hero2-title">
+          <span class="line">Simplify <span class="ring">Your School</span></span>
+          <span class="line">Anywhere <span class="dots3"><i></i><i></i><i></i></span> And</span>
+          <span class="line"><span class="arrow-line"></span> Anytime</span>
+        </h1>
+        <p class="hero2-text">Admissions, attendance, fees, exams and parent communication — manage your entire school from one smart platform, on any device, at any hour.</p>
+        <form class="email-pill" id="heroForm">
+          <input type="email" id="heroEmail" placeholder="Enter Your email" aria-label="Email" required>
+          <button type="submit">Get Started</button>
+        </form>
+        <div class="hero-points mt-3">
+          <span><i class="bi bi-check-circle-fill"></i>Free demo</span>
           <span><i class="bi bi-check-circle-fill"></i>Setup in 24 hours</span>
           <span><i class="bi bi-check-circle-fill"></i>Free staff training</span>
         </div>
       </div>
-      <div class="col-lg-6 reveal">
-        <div class="hero-visual">
-          <div class="device"><img src="{{ asset('assets/img/hero-dashboard.png') }}" width="1400" height="900" alt="Dashboard preview" data-ph="hero-dashboard.png"></div>
-          <div class="float-chip chip-a"><i style="background:var(--sc-cyan)" class="bi bi-person-check-fill"></i><div><small class="text-muted">Attendance today</small><b>98.6%</b></div></div>
-          <div class="float-chip chip-b"><i style="background:var(--sc-gold)" class="bi bi-cash-stack"></i><div><small class="text-muted">Fees collected</small><b>$42.8k</b></div></div>
+
+      <div class="col-lg-5 reveal">
+        <div class="hero2-visual">
+          <span class="blob blob-gold"></span>
+          <span class="blob blob-slate"></span>
+          <span class="dot-grid"></span>
+          <img class="hero-person" src="{{ asset('assets/img/hero-student.png') }}" width="520" height="620" alt="Student holding books" data-ph="hero-student.png">
         </div>
       </div>
     </div>
@@ -94,18 +92,18 @@
       </ul>
     </div>
     <div class="tab-content">
-      <div class="tab-pane fade show active" id="tab-admin"><div class="row align-items-center g-5">
+      <div class="tab-pane fade show active" id="tab-admin"><div class="row align-items-center gy-5 gx-lg-5">
         <div class="col-lg-5"><h3 class="fw-bold mb-3">A clear view of the whole school</h3>
           <ul class="check-list"><li><i class="bi bi-check-circle-fill"></i>Live dashboard for students, staff and earnings</li><li><i class="bi bi-check-circle-fill"></i>Online fee collection with automatic receipts</li><li><i class="bi bi-check-circle-fill"></i>Role-based access for every team member</li></ul></div>
-        <div class="col-lg-7"><img class="shot" src="{{ asset('assets/img/showcase-admin.png') }}" width="1200" height="800" alt="Admin dashboard" data-ph="showcase-admin.png"></div></div></div>
-      <div class="tab-pane fade" id="tab-teacher"><div class="row align-items-center g-5">
+        <div class="col-lg-7"><img class="shot" src="{{ asset('assets/img/showcase-admin.png') }}" width="1580" height="772" alt="Admin dashboard" data-ph="showcase-admin.png"></div></div></div>
+      <div class="tab-pane fade" id="tab-teacher"><div class="row align-items-center gy-5 gx-lg-5">
         <div class="col-lg-5"><h3 class="fw-bold mb-3">Less paperwork, more teaching</h3>
           <ul class="check-list"><li><i class="bi bi-check-circle-fill"></i>Mark attendance for a class in seconds</li><li><i class="bi bi-check-circle-fill"></i>Enter marks and generate report cards</li><li><i class="bi bi-check-circle-fill"></i>Share homework and notices instantly</li></ul></div>
-        <div class="col-lg-7"><img class="shot" src="{{ asset('assets/img/showcase-teacher.png') }}" width="1200" height="800" alt="Teacher view" data-ph="showcase-teacher.png"></div></div></div>
-      <div class="tab-pane fade" id="tab-parent"><div class="row align-items-center g-5">
+        <div class="col-lg-7"><img class="shot" src="{{ asset('assets/img/showcase-teacher.png') }}" width="1580" height="772" alt="Teacher view" data-ph="showcase-teacher.png"></div></div></div>
+      <div class="tab-pane fade" id="tab-parent"><div class="row align-items-center gy-5 gx-lg-5">
         <div class="col-lg-5"><h3 class="fw-bold mb-3">Parents stay in the loop</h3>
           <ul class="check-list"><li><i class="bi bi-check-circle-fill"></i>Track progress, attendance and fees on mobile</li><li><i class="bi bi-check-circle-fill"></i>Pay fees online in a few taps</li><li><i class="bi bi-check-circle-fill"></i>Get SMS and app alerts for important updates</li></ul></div>
-        <div class="col-lg-7"><img class="shot" src="{{ asset('assets/img/showcase-parent.png') }}" width="1200" height="800" alt="Parent app" data-ph="showcase-parent.png"></div></div></div>
+        <div class="col-lg-7"><img class="shot" src="{{ asset('assets/img/showcase-parent.png') }}" width="1580" height="772" alt="Parent app" data-ph="showcase-parent.png"></div></div></div>
     </div>
   </div>
 </section>
@@ -168,14 +166,14 @@
 <footer class="footer">
   <div class="container">
     <div class="row g-4">
-      <div class="col-lg-4"><div class="brand-logo text-white mb-3"><i class="bi bi-mortarboard-fill" style="color:var(--sc-cyan)"></i> SCHOOL</div>
+      <div class="col-lg-4"><div class="brand-logo text-white mb-3"><img src="{{ asset('assets/img/logo.svg') }}" alt="" onerror="this.style.display='none'"><span class="brand-name">Falah School Management System</span></div>
         <p style="max-width:300px">One platform for admissions, attendance, fees, exams and communication.</p>
         <div class="social"><a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a><a href="#" aria-label="X"><i class="bi bi-twitter-x"></i></a><a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a><a href="#" aria-label="YouTube"><i class="bi bi-youtube"></i></a></div></div>
       <div class="col-6 col-lg-2 offset-lg-1"><h6>Product</h6><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#showcase">Mobile app</a></div>
       <div class="col-6 col-lg-2"><h6>Company</h6><a href="#">About us</a><a href="#">Blog</a><a href="#">Careers</a></div>
       <div class="col-6 col-lg-3"><h6>Support</h6><a href="#faq">FAQ</a><a href="#demo">Contact</a><a href="#">Privacy policy</a></div>
     </div>
-    <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2"><span>© <span id="year"></span> Multi School ERP. All rights reserved.</span><span>Made with <i class="bi bi-heart-fill" style="color:var(--sc-red)"></i> for schools</span></div>
+    <div class="footer-bottom d-flex flex-wrap justify-content-between gap-2"><span>© <span id="year"></span> Falah School Management System. All rights reserved.</span><span>Made with <i class="bi bi-heart-fill" style="color:var(--sc-red)"></i> for schools</span></div>
   </div>
 </footer>
 
