@@ -14,9 +14,9 @@
 }
 
 .platform-console .sidebar .brand {
+  flex-shrink: 0;
   font-size: 0.8125rem;
   white-space: nowrap;
-  overflow: hidden;
 }
 .platform-console .sidebar .brand > span {
   overflow: hidden;
