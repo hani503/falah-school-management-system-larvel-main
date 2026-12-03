@@ -4,11 +4,21 @@ use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| School Manager
+| Homepage
 |--------------------------------------------------------------------------
 */
 
 Route::get('/', function () {
+    return view('home');
+})->name('home');
+
+/*
+|--------------------------------------------------------------------------
+| School Manager
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/school-manager', function () {
     return view('school-manager.dashboard');
 })->name('dashboard');
 
