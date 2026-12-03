@@ -18,41 +18,43 @@ Route::get('/', function () {
 |--------------------------------------------------------------------------
 */
 
-Route::get('/school-manager', function () {
-    return view('school-manager.dashboard');
-})->name('dashboard');
+Route::prefix('school-manager')->name('school-manager.')->group(function () {
+    Route::get('/', function () {
+        return view('school-manager.dashboard');
+    })->name('dashboard');
 
-Route::get('/student', function () {
-    return view('school-manager.students.index');
-})->name('students');
+    Route::get('/student', function () {
+        return view('school-manager.students.index');
+    })->name('students');
 
-Route::get('/teachers', function () {
-    return view('school-manager.teachers.index');
-})->name('teachers');
+    Route::get('/teachers', function () {
+        return view('school-manager.teachers.index');
+    })->name('teachers');
 
-Route::get('/attendance', function () {
-    return view('school-manager.attendance.index');
-})->name('attendance');
+    Route::get('/attendance', function () {
+        return view('school-manager.attendance.index');
+    })->name('attendance');
 
-Route::get('/courses', function () {
-    return view('school-manager.courses.index');
-})->name('courses');
+    Route::get('/courses', function () {
+        return view('school-manager.courses.index');
+    })->name('courses');
 
-Route::get('/exam', function () {
-    return view('school-manager.exams.index');
-})->name('exam');
+    Route::get('/exam', function () {
+        return view('school-manager.exams.index');
+    })->name('exam');
 
-Route::get('/payment', function () {
-    return view('school-manager.payments.index');
-})->name('payment');
+    Route::get('/payment', function () {
+        return view('school-manager.payments.index');
+    })->name('payment');
 
-Route::get('/settings', function () {
-    return view('school-manager.settings.index');
-})->name('settings');
+    Route::get('/settings', function () {
+        return view('school-manager.settings.index');
+    })->name('settings');
 
-Route::get('/logout', function () {
-    return redirect()->route('dashboard');
-})->name('logout');
+    Route::get('/logout', function () {
+        return redirect()->route('home');
+    })->name('logout');
+});
 
 /*
 |--------------------------------------------------------------------------

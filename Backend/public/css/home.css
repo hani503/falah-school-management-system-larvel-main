@@ -25,7 +25,8 @@ section[id] { scroll-margin-top: 80px; }
 
 .pill-nav { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--sc-slate-dark); border-radius: 999px; padding: 2px; background: transparent; }
 .pill-nav a { font-size: .75rem; font-weight: 600; color: var(--sc-navy-text); text-decoration: none; padding: .4rem 1.1rem; border-radius: 999px; transition: background .15s, color .15s; }
-.pill-nav a:hover { background: var(--sc-slate); color: #fff; }
+.pill-nav a:hover,
+.pill-nav a:focus-visible,
 .pill-nav a.active { background: var(--sc-slate); color: #fff; }
 
 .hero2-title { font-size: clamp(2rem, 4.6vw, 3.5rem); font-weight: 800; line-height: 1.2; letter-spacing: -.02em; margin-bottom: 1.5rem; }

@@ -1,12 +1,12 @@
 @php
     $mainLinks = [
-        ['route' => 'dashboard',  'label' => 'Dashboard',  'icon' => 'grid-1x2'],
-        ['route' => 'students',   'label' => 'Students',   'icon' => 'mortarboard'],
-        ['route' => 'teachers',   'label' => 'Teachers',   'icon' => 'easel'],
-        ['route' => 'attendance', 'label' => 'Attendance', 'icon' => 'person-check'],
-        ['route' => 'courses',    'label' => 'Courses',    'icon' => 'book'],
-        ['route' => 'exam',       'label' => 'Exam',       'icon' => 'journal-text'],
-        ['route' => 'payment',    'label' => 'Payment',    'icon' => 'cash-stack'],
+        ['route' => 'school-manager.dashboard',  'label' => 'Dashboard',  'icon' => 'grid-1x2'],
+        ['route' => 'school-manager.students',   'label' => 'Students',   'icon' => 'mortarboard'],
+        ['route' => 'school-manager.teachers',   'label' => 'Teachers',   'icon' => 'easel'],
+        ['route' => 'school-manager.attendance', 'label' => 'Attendance', 'icon' => 'person-check'],
+        ['route' => 'school-manager.courses',    'label' => 'Courses',    'icon' => 'book'],
+        ['route' => 'school-manager.exam',       'label' => 'Exam',       'icon' => 'journal-text'],
+        ['route' => 'school-manager.payment',    'label' => 'Payment',    'icon' => 'cash-stack'],
     ];
 @endphp
 
@@ -28,10 +28,10 @@
     </nav>
 
     <nav class="nav flex-column nav-bottom">
-        <a class="nav-link {{ request()->routeIs('settings') ? 'active' : '' }}" href="{{ route('settings') }}">
+        <a class="nav-link {{ request()->routeIs('school-manager.settings') ? 'active' : '' }}" href="{{ route('school-manager.settings') }}">
             <i class="bi bi-gear"></i>Settings
         </a>
-        <a class="nav-link" href="{{ route('logout') }}">
+        <a class="nav-link" href="{{ route('school-manager.logout') }}">
             <i class="bi bi-box-arrow-left"></i>Logout
         </a>
     </nav>

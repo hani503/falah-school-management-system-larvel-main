@@ -12,7 +12,7 @@
   <link href="{{ asset('css/a.css') }}" rel="stylesheet">
   <link href="{{ asset('css/home.css') }}" rel="stylesheet">
 </head>
-<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="90" tabindex="0">
+<body tabindex="0">
 
 <header class="hero2" id="top">
   <span class="blob blob-top"></span>
@@ -24,7 +24,7 @@
         <a href="#features">Features</a>
         <a href="#pricing">Pricing</a>
         <a href="#faq">About Us</a>
-        <a href="{{ route('super-admin.dashboard') }}">Login</a>
+        <a href="{{ route('school-manager.dashboard') }}">Login</a>
       </nav>
       <a class="brand-logo" href="#top"><img src="{{ asset('assets/img/logo.svg') }}" alt="" data-ph="logo" onerror="this.replaceWith(Object.assign(document.createElement('span'),{innerHTML:'<i class=\'bi bi-mortarboard-fill\' style=\'color:var(--sc-cyan)\'></i> SCHOOL'}))"><span class="brand-name">Falah School Management System</span></a>
     </div>

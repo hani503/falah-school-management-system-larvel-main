@@ -89,7 +89,41 @@ const countIO = new IntersectionObserver(entries => entries.forEach(e => {
 document.querySelectorAll("[data-count]").forEach(el => countIO.observe(el));
 
 const nav = $("#mainNav");
-addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 10), {passive: true});
+if (nav) {
+  const navLinks = [...nav.querySelectorAll('a[href^="#"]')];
+  const navSections = navLinks.map(link => {
+    const target = document.querySelector(link.getAttribute("href"));
+    return target ? { link, target } : null;
+  }).filter(Boolean);
+
+  const setActiveLink = activeLink => {
+    navLinks.forEach(link => {
+      const isActive = link === activeLink;
+      link.classList.toggle("active", isActive);
+      if (isActive) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  };
+
+  const updateActiveLink = () => {
+    const offset = 90;
+    let current = navSections[0];
+    navSections.forEach(item => {
+      if (item.target.getBoundingClientRect().top <= offset) {
+        current = item;
+      }
+    });
+    if (current) setActiveLink(current.link);
+  };
+
+  navLinks.forEach(link => link.addEventListener("click", () => setActiveLink(link)));
+  addEventListener("scroll", updateActiveLink, {passive: true});
+  addEventListener("resize", updateActiveLink);
+  updateActiveLink();
+}
 
 $("#demoForm").addEventListener("submit", e => {
   e.preventDefault();
