@@ -15,7 +15,7 @@
             </div>
         </div>
         <div class="welcome-actions">
-            <a class="btn btn-primary" href="#attendance"><i class="bi bi-person-check"></i>Mark attendance</a>
+            <a class="btn btn-primary" href="{{ route('school-staff.attendance') }}"><i class="bi bi-person-check"></i>Mark attendance</a>
             <a class="btn btn-soft-staff" href="#exams"><i class="bi bi-journal-plus"></i>Enter marks</a>
         </div>
     </section>

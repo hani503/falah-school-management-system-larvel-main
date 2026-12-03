@@ -18,7 +18,10 @@
         </a>
         <a class="nav-link" href="#my-classes"><i class="bi bi-easel"></i>My Classes</a>
         <a class="nav-link" href="#students"><i class="bi bi-mortarboard"></i>Students</a>
-        <a class="nav-link" href="#attendance"><i class="bi bi-person-check"></i>Attendance</a>
+        <a class="nav-link {{ request()->routeIs('school-staff.attendance') ? 'active' : '' }}"
+           href="{{ route('school-staff.attendance') }}">
+            <i class="bi bi-person-check"></i>Attendance
+        </a>
         <a class="nav-link" href="#timetable"><i class="bi bi-calendar3"></i>Timetable</a>
         <a class="nav-link" href="#exams"><i class="bi bi-journal-text"></i>Exams &amp; Marks</a>
         <a class="nav-link" href="#leave"><i class="bi bi-calendar-x"></i>Leave</a>
