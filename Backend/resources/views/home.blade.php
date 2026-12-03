@@ -12,13 +12,11 @@
   <link href="{{ asset('css/a.css') }}" rel="stylesheet">
   <link href="{{ asset('css/home.css') }}" rel="stylesheet">
 </head>
-<body tabindex="0">
+<body id="top" tabindex="0">
 
-<header class="hero2" id="top">
-  <span class="blob blob-top"></span>
-  <div class="container position-relative">
-
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 py-4">
+<header class="site-nav">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 py-3">
       <nav class="pill-nav" id="mainNav">
         <a class="active" href="#top">Home</a>
         <a href="#features">Features</a>
@@ -28,8 +26,14 @@
       </nav>
       <a class="brand-logo" href="#top"><img src="{{ asset('assets/img/logo.svg') }}" alt="" data-ph="logo" onerror="this.replaceWith(Object.assign(document.createElement('span'),{innerHTML:'<i class=\'bi bi-mortarboard-fill\' style=\'color:var(--sc-cyan)\'></i> SCHOOL'}))"><span class="brand-name">Falah School Management System</span></a>
     </div>
+  </div>
+</header>
 
-    <div class="row align-items-center g-4 pb-5">
+<header class="hero2">
+  <span class="blob blob-top"></span>
+  <div class="container position-relative">
+
+    <div class="row align-items-center g-4 py-4 pb-5">
       <div class="col-lg-7 reveal">
         <h1 class="hero2-title">
           <span class="line">Simplify <span class="ring">Your School</span></span>
@@ -60,10 +64,12 @@
   </div>
 </header>
 
-<section class="trust">
-  <div class="container text-center">
-    <p class="small text-muted mb-3">Trusted by 700+ schools across the country</p>
-    <div class="trust-logos" id="trustLogos"></div>
+<section class="trust" aria-labelledby="trustHeading">
+  <div class="container">
+    <div class="trust-head">
+      <h2 class="trust-title" id="trustHeading">Trusted by 700+ schools across the country</h2>
+    </div>
+    <div class="row g-2 g-md-3 g-lg-4" id="trustLogos"></div>
   </div>
 </section>
 

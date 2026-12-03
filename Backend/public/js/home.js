@@ -30,7 +30,22 @@ const faqs = [
   ["Is there a free trial?","You can book a free demo with a sample school, and we'll help you decide on a plan."]
 ];
 
-$("#trustLogos").innerHTML = [1,2,3,4,5,6].map(i => `<img src="${assetBase}/school-${i}.svg" width="110" height="34" alt="School partner ${i}" data-ph="school-${i}.svg">`).join("");
+const schoolPartners = [
+  {name:"Sunrise", subtitle:"Public School"},
+  {name:"Green Valley", subtitle:"Academy"},
+  {name:"Bright Future", subtitle:"School"},
+  {name:"Crestwood", subtitle:"International"},
+  {name:"Lakeview", subtitle:"High School"},
+  {name:"Horizon", subtitle:"Academy"}
+];
+$("#trustLogos").innerHTML = schoolPartners.map((school, i) => `
+  <div class="col-6 col-md-4 col-lg-2">
+    <div class="trust-card">
+      <img class="trust-logo" src="${assetBase}/school-${i + 1}.svg" width="48" height="48" alt="${school.name} ${school.subtitle} logo" data-ph="${school.name} ${school.subtitle}">
+      <div class="trust-name">${school.name}</div>
+      <div class="trust-subtitle">${school.subtitle}</div>
+    </div>
+  </div>`).join("");
 
 $("#featureGrid").innerHTML = features.map(f => `
   <div class="col-sm-6 col-lg-3 reveal"><div class="feature-card">
@@ -90,6 +105,7 @@ document.querySelectorAll("[data-count]").forEach(el => countIO.observe(el));
 
 const nav = $("#mainNav");
 if (nav) {
+  const navBar = nav.closest(".site-nav");
   const navLinks = [...nav.querySelectorAll('a[href^="#"]')];
   const navSections = navLinks.map(link => {
     const target = document.querySelector(link.getAttribute("href"));
@@ -119,10 +135,21 @@ if (nav) {
     if (current) setActiveLink(current.link);
   };
 
+  const updateStickyState = () => {
+    if (navBar) navBar.classList.toggle("is-stuck", scrollY > 8);
+  };
+
   navLinks.forEach(link => link.addEventListener("click", () => setActiveLink(link)));
-  addEventListener("scroll", updateActiveLink, {passive: true});
-  addEventListener("resize", updateActiveLink);
+  addEventListener("scroll", () => {
+    updateActiveLink();
+    updateStickyState();
+  }, {passive: true});
+  addEventListener("resize", () => {
+    updateActiveLink();
+    updateStickyState();
+  });
   updateActiveLink();
+  updateStickyState();
 }
 
 $("#demoForm").addEventListener("submit", e => {
