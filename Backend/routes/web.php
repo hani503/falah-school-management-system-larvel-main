@@ -2,42 +2,120 @@
 
 use Illuminate\Support\Facades\Route;
 
+/*
+|--------------------------------------------------------------------------
+| School Manager
+|--------------------------------------------------------------------------
+*/
+
 Route::get('/', function () {
-    return view('welcome');
+    return view('school-manager.dashboard');
 })->name('dashboard');
 
-Route::get('/super-admin', function () {
-    return view('super-admin/super-admin');
-})->name('super-admin');
-
 Route::get('/student', function () {
-    return view('student/student');
+    return view('school-manager.students.index');
 })->name('students');
 
 Route::get('/teachers', function () {
-    return view('teachers/teachers');
+    return view('school-manager.teachers.index');
 })->name('teachers');
 
 Route::get('/attendance', function () {
-    return view('attendance/attendance');
+    return view('school-manager.attendance.index');
 })->name('attendance');
 
 Route::get('/courses', function () {
-    return view('courses/courses');
+    return view('school-manager.courses.index');
 })->name('courses');
 
 Route::get('/exam', function () {
-    return view('exam/exam');
+    return view('school-manager.exams.index');
 })->name('exam');
 
 Route::get('/payment', function () {
-    return view('payment/payment');
+    return view('school-manager.payments.index');
 })->name('payment');
 
 Route::get('/settings', function () {
-    return view('settings/settings');
+    return view('school-manager.settings.index');
 })->name('settings');
 
 Route::get('/logout', function () {
     return redirect()->route('dashboard');
 })->name('logout');
+
+/*
+|--------------------------------------------------------------------------
+| Super Admin / Platform Console
+|--------------------------------------------------------------------------
+*/
+
+Route::prefix('super-admin')->name('super-admin.')->group(function () {
+    Route::get('/', function () {
+        return view('super-admin.dashboard');
+    })->name('dashboard');
+
+    Route::get('/profile', function () {
+        return view('super-admin.profile');
+    })->name('profile');
+
+    Route::get('/schools', function () {
+        return view('super-admin.schools.index');
+    })->name('schools');
+
+    Route::get('/plans', function () {
+        return view('super-admin.plans.index');
+    })->name('plans');
+
+    Route::get('/plan-addons', function () {
+        return view('super-admin.add-ons.index');
+    })->name('addons');
+
+    Route::get('/team', function () {
+        return view('super-admin.team.index');
+    })->name('team');
+
+    Route::get('/billing', function () {
+        return view('super-admin.billing.index');
+    })->name('billing');
+
+    Route::get('/templates', function () {
+        return view('super-admin.templates.index');
+    })->name('templates');
+
+    Route::get('/reports', function () {
+        return view('super-admin.reports.index');
+    })->name('reports');
+
+    Route::get('/settings', function () {
+        return view('super-admin.settings.index');
+    })->name('settings');
+
+    Route::get('/comms-wallet', function () {
+        return view('super-admin.comms-wallet.index');
+    })->name('wallet');
+
+    Route::get('/api-docs', function () {
+        return view('super-admin.api-docs.index');
+    })->name('api-docs');
+
+    Route::get('/support-tickets', function () {
+        return view('super-admin.support-tickets.index');
+    })->name('tickets');
+
+    Route::get('/tenant-comms', function () {
+        return view('super-admin.tenant-comms.index');
+    })->name('comms');
+
+    Route::get('/server-health', function () {
+        return view('super-admin.server-health.index');
+    })->name('health');
+
+    Route::get('/landing-page', function () {
+        return view('super-admin.landing-page.index');
+    })->name('landing');
+
+    Route::get('/blog', function () {
+        return view('super-admin.blog.index');
+    })->name('blog');
+});
