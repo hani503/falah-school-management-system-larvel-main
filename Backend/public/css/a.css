@@ -57,6 +57,15 @@
   --bs-link-hover-color: var(--sc-slate-dark);
 }
 
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--sc-slate) var(--sc-bg);
+}
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--sc-bg); }
+::-webkit-scrollbar-thumb { background: var(--sc-slate); border: 2px solid var(--sc-bg); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--sc-slate-dark); }
+
 body {
   font-family: var(--bs-body-font-family);
   background: var(--sc-bg);

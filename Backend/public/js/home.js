@@ -68,7 +68,7 @@ renderPricing();
 $("#quoteGrid").innerHTML = quotes.map((q, i) => `
   <div class="col-md-4 reveal"><div class="quote-card">
     <div class="stars">${'<i class="bi bi-star-fill"></i>'.repeat(5)}</div><p>“${q[3]}”</p>
-    <div class="person"><img src="${assetBase}/avatar-${i + 1}.jpg" width="44" height="44" alt="${q[0]}" data-ph="${q[0].split(" ").map(w => w[0]).join("")}">
+    <div class="person"><img src="${assetBase}/avatar-${i + 1}.png" width="44" height="44" alt="${q[0]}" data-ph="${q[0].split(" ").map(w => w[0]).join("")}">
       <div><b>${q[0]}</b><small>${q[1]}, ${q[2]}</small></div></div></div></div>`).join("");
 
 $("#faqList").innerHTML = faqs.map((f, i) => `
