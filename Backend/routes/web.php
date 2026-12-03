@@ -4,45 +4,57 @@ use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| School Manager
+| Homepage
 |--------------------------------------------------------------------------
 */
 
 Route::get('/', function () {
-    return view('school-manager.dashboard');
-})->name('dashboard');
+    return view('home');
+})->name('home');
 
-Route::get('/student', function () {
-    return view('school-manager.students.index');
-})->name('students');
+/*
+|--------------------------------------------------------------------------
+| School Manager
+|--------------------------------------------------------------------------
+*/
 
-Route::get('/teachers', function () {
-    return view('school-manager.teachers.index');
-})->name('teachers');
+Route::prefix('school-manager')->name('school-manager.')->group(function () {
+    Route::get('/', function () {
+        return view('school-manager.dashboard');
+    })->name('dashboard');
 
-Route::get('/attendance', function () {
-    return view('school-manager.attendance.index');
-})->name('attendance');
+    Route::get('/student', function () {
+        return view('school-manager.students.index');
+    })->name('students');
 
-Route::get('/courses', function () {
-    return view('school-manager.courses.index');
-})->name('courses');
+    Route::get('/teachers', function () {
+        return view('school-manager.teachers.index');
+    })->name('teachers');
 
-Route::get('/exam', function () {
-    return view('school-manager.exams.index');
-})->name('exam');
+    Route::get('/attendance', function () {
+        return view('school-manager.attendance.index');
+    })->name('attendance');
 
-Route::get('/payment', function () {
-    return view('school-manager.payments.index');
-})->name('payment');
+    Route::get('/courses', function () {
+        return view('school-manager.courses.index');
+    })->name('courses');
 
-Route::get('/settings', function () {
-    return view('school-manager.settings.index');
-})->name('settings');
+    Route::get('/exam', function () {
+        return view('school-manager.exams.index');
+    })->name('exam');
 
-Route::get('/logout', function () {
-    return redirect()->route('dashboard');
-})->name('logout');
+    Route::get('/payment', function () {
+        return view('school-manager.payments.index');
+    })->name('payment');
+
+    Route::get('/settings', function () {
+        return view('school-manager.settings.index');
+    })->name('settings');
+
+    Route::get('/logout', function () {
+        return redirect()->route('home');
+    })->name('logout');
+});
 
 /*
 |--------------------------------------------------------------------------
