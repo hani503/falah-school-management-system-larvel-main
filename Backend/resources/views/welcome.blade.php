@@ -1,51 +1,9 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>School Dashboard</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-<link href="{{ asset('css/a.css') }}" rel="stylesheet">
- 
-</head>
-<body>
-<div class="app-shell">
+@extends('layout.app')
 
-  <!-- Sidebar -->
-  <aside class="sidebar">
-    <div class="brand"><i class="bi bi-mortarboard-fill brand-mark me-2"></i>falah school</div>
-    <nav class="nav flex-column">
-      <a class="nav-link active" href="#"><i class="bi bi-grid-1x2"></i>Dashboard</a>
-      <a class="nav-link" href="/student"><i class="bi bi-mortarboard"></i>Students</a>
-      <a class="nav-link" href="#"><i class="bi bi-easel"></i>Teachers</a>
-      <a class="nav-link" href="#"><i class="bi bi-person-check"></i>Attendance</a>
-      <a class="nav-link" href="#"><i class="bi bi-book"></i>Courses</a>
-      <a class="nav-link" href="#"><i class="bi bi-journal-text"></i>Exam</a>
-      <a class="nav-link" href="#"><i class="bi bi-cash-stack"></i>Payment</a>
-    </nav>
-    <nav class="nav flex-column nav-bottom">
-      <a class="nav-link" href="#"><i class="bi bi-gear"></i>Settings</a>
-      <a class="nav-link" href="#"><i class="bi bi-box-arrow-left"></i>Logout</a>
-    </nav>
-  </aside>
+@section('title', 'Dashboard')
+@section('page-title', 'Dashboard')
 
-  <!-- Main -->
-  <main class="app-content">
-
-    <!-- Top bar -->
-    <header class="topbar d-flex align-items-center justify-content-between gap-3">
-      <h1 class="page-title mb-0">Dashboard</h1>
-      <input class="form-control search-box" type="search" placeholder="Search for students/teachers/documents...">
-      <div class="d-flex align-items-center gap-3">
-        <span class="position-relative">
-          <i class="bi bi-bell fs-5 text-muted"></i>
-          <span class="badge badge-notify rounded-pill position-absolute top-0 start-100 translate-middle">4</span>
-        </span>
-        <span class="avatar-initial" style="width:36px;height:36px;">AD</span>
-      </div>
-    </header>
-
+@section('content')
     <!-- Stats -->
     <section class="row g-3">
       <div class="col-6 col-xl-3"><div class="sc-card stat-card"><div class="stat-icon"><i class="bi bi-mortarboard-fill ic-cyan"></i></div><div><div class="stat-label">Students</div><div class="stat-value">12478</div></div></div></div>
@@ -87,14 +45,16 @@
                 <li class="nav-item"><a class="nav-link" href="#">Month</a></li>
                 <li class="nav-item"><a class="nav-link" href="#">Year</a></li>
               </ul>
-              <table class="table align-middle mb-0">
-                <thead><tr><th>Photo</th><th>Name</th><th>ID Number</th><th>Standard</th><th>Rank</th></tr></thead>
-                <tbody>
-                  <tr><td><span class="avatar-initial">ES</span></td><td>Enos Schimel</td><td class="text-muted">ID : 4278</td><td>6th Class</td><td class="rank-cell"><div class="rank-text">98.68%</div><div class="rank-bar"></div></td></tr>
-                  <tr><td><span class="avatar-initial">CB</span></td><td>Cayla Bergnaum</td><td class="text-muted">ID : 2347</td><td>8th Class</td><td class="rank-cell"><div class="rank-text">98.22%</div><div class="rank-bar"></div></td></tr>
-                  <tr><td><span class="avatar-initial">KH</span></td><td>Kathryn Hahn</td><td class="text-muted">ID : 5940</td><td>5th Class</td><td class="rank-cell"><div class="rank-text">97.00%</div><div class="rank-bar"></div></td></tr>
-                </tbody>
-              </table>
+              <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                  <thead><tr><th>Photo</th><th>Name</th><th>ID Number</th><th>Standard</th><th>Rank</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="avatar-initial">ES</span></td><td>Enos Schimel</td><td class="text-muted">ID : 4278</td><td>6th Class</td><td class="rank-cell"><div class="rank-text">98.68%</div><div class="rank-bar"></div></td></tr>
+                    <tr><td><span class="avatar-initial">CB</span></td><td>Cayla Bergnaum</td><td class="text-muted">ID : 2347</td><td>8th Class</td><td class="rank-cell"><div class="rank-text">98.22%</div><div class="rank-bar"></div></td></tr>
+                    <tr><td><span class="avatar-initial">KH</span></td><td>Kathryn Hahn</td><td class="text-muted">ID : 5940</td><td>5th Class</td><td class="rank-cell"><div class="rank-text">97.00%</div><div class="rank-bar"></div></td></tr>
+                  </tbody>
+                </table>
+              </div>
             </section>
           </div>
 
@@ -149,9 +109,9 @@
         </section>
       </div>
     </div>
-  </main>
-</div>
+@endsection
 
+@push('scripts')
 <script>
   // Chart data (in K)
   const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -171,5 +131,4 @@
     days.insertAdjacentHTML("beforeend", `<span class="day ${cls}">${d}</span>`);
   }
 </script>
-</body>
-</html>
+@endpush
