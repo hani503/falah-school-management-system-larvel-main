@@ -41,7 +41,7 @@
                 <div class="nav-label">{{ $item['label'] }}</div>
             @else
                 <a href="{{ route($item['route']) }}"
-                   class="nav-link {{ request()->routeIs($item['route']) ? 'active' : '' }}"
+                   class="nav-link {{ request()->routeIs($item['route']) || request()->routeIs($item['route'] . '.*') ? 'active' : '' }}"
                    data-search="{{ strtolower($item['label']) }}">
                     <i class="bi bi-{{ $item['icon'] }}"></i>{{ $item['label'] }}
                     @if (!empty($item['chev']))<i class="bi bi-chevron-left chev"></i>@endif
