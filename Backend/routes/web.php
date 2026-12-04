@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+//use App\Http\Controllers\StudentController;
 
 /*
 |--------------------------------------------------------------------------
@@ -26,6 +27,9 @@ Route::prefix('school-manager')->name('school-manager.')->group(function () {
     Route::get('/student', function () {
         return view('school-manager.students.index');
     })->name('students');
+
+// Route::get('/students', [StudentController::class, 'index'])
+//     ->name('students.index');
 
     Route::get('/teachers', function () {
         return view('school-manager.teachers.index');
