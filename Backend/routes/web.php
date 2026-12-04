@@ -62,6 +62,26 @@ Route::prefix('school-manager')->name('school-manager.')->group(function () {
 
 /*
 |--------------------------------------------------------------------------
+| School Staff
+|--------------------------------------------------------------------------
+*/
+
+Route::prefix('school-staff')->name('school-staff.')->group(function () {
+    Route::get('/', function () {
+        return view('school-staff.dashboard');
+    })->name('dashboard');
+
+    Route::get('/attendance', function () {
+        return view('school-staff.attendance.index');
+    })->name('attendance');
+
+    Route::get('/logout', function () {
+        return redirect()->route('home');
+    })->name('logout');
+});
+
+/*
+|--------------------------------------------------------------------------
 | Super Admin / Platform Console
 |--------------------------------------------------------------------------
 */
