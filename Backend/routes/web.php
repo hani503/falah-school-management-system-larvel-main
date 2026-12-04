@@ -115,6 +115,10 @@ Route::prefix('super-admin')->name('super-admin.')->group(function () {
         return view('super-admin.team.index');
     })->name('team');
 
+    Route::get('/team/create', function () {
+        return view('super-admin.team.create');
+    })->name('team.create');
+
     Route::get('/billing', function () {
         return view('super-admin.billing.index');
     })->name('billing');
