@@ -428,3 +428,49 @@ h1, h2, h3, h4, h5, h6 { font-weight: 700; color: var(--sc-navy-text); }
 .school-pick label { display: flex; align-items: center; gap: .6rem; padding: .5rem .85rem; border-bottom: 1px solid var(--sc-border); font-size: .8125rem; cursor: pointer; margin: 0; }
 .school-pick label:last-child { border-bottom: 0; }
 .school-pick label:hover { background: var(--sc-surface-soft); }
+
+/* =========================================================
+   Super-admin: Schools (schools.html / school-add.html)
+   ========================================================= */
+.pill-solid-red { background: var(--sc-red); color: #fff; }
+.plan-menu .dropdown-item.warn, .plan-menu .dropdown-item.warn i { color: var(--sc-gold); }
+.plan-table .school-cell b { display: block; font-weight: 700; color: var(--sc-navy-text); }
+.plan-table .school-cell small { display: flex; align-items: center; gap: .3rem; font-size: .6875rem; color: var(--sc-muted); }
+.plan-table .rows { font-weight: 700; color: var(--sc-slate-dark); }
+
+.school-form .form-label { font-weight: 700; font-size: .8125rem; margin-bottom: .4rem; }
+.school-form .req { color: var(--sc-red); }
+.school-form .opt { color: var(--sc-muted); font-weight: 400; }
+
+.step-head { display: flex; align-items: flex-start; gap: .8rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--sc-border); }
+.step-head h3 { font-size: 1rem; font-weight: 700; margin: 0; color: var(--sc-navy-text); }
+.step-head small { font-size: .75rem; color: var(--sc-muted); }
+.step-num { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; flex-shrink: 0; background: var(--sc-cyan); color: #fff; font-weight: 700; font-size: .8125rem; }
+
+.period-seg { display: inline-flex; border: 1px solid var(--sc-slate); border-radius: 8px; overflow: hidden; }
+.period-seg button { border: 0; background: #fff; color: var(--sc-slate); font-weight: 700; font-size: .8125rem; padding: .5rem .9rem; display: flex; align-items: center; gap: .45rem; }
+.period-seg button + button { border-left: 1px solid var(--sc-slate); }
+.period-seg button.active { background: var(--sc-slate); color: #fff; }
+
+.expiry-preview { display: inline-flex; align-items: center; gap: .35rem; background: var(--sc-cyan-tint); color: var(--sc-slate-dark); font-size: .8125rem; font-weight: 600; padding: .5rem .8rem; border-radius: 8px; }
+.expiry-preview i { color: var(--sc-cyan); }
+
+.pay-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: .6rem; }
+.pay-opt { text-align: left; border: 1px solid var(--sc-border); border-radius: 10px; background: #fff; padding: .7rem .85rem; transition: border-color .15s, background .15s, box-shadow .15s; }
+.pay-opt b { display: block; font-size: .8125rem; color: var(--sc-navy-text); }
+.pay-opt small { display: block; font-size: .6875rem; color: var(--sc-muted); margin-top: .15rem; }
+.pay-opt:hover { border-color: var(--sc-slate); }
+.pay-opt.on { border-color: var(--sc-slate); background: var(--sc-surface-soft); box-shadow: 0 0 0 1px var(--sc-slate); }
+
+.sticky-bar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; padding: .85rem 1.25rem; background: #fff; border: 1px solid var(--sc-border); border-radius: var(--sc-radius-lg); box-shadow: 0 -6px 24px rgba(47,59,77,.08); font-size: .8125rem; color: var(--sc-muted); }
+.sticky-bar i { color: var(--sc-cyan); }
+
+.side-sticky { position: sticky; top: 1rem; display: flex; flex-direction: column; gap: 1rem; }
+.side-card { padding: 1.1rem 1.2rem; }
+.side-card h2 { font-size: .875rem; font-weight: 700; color: var(--sc-navy-text); margin: 0 0 .8rem; display: flex; align-items: center; gap: .35rem; }
+.side-card h2 i { color: var(--sc-cyan); }
+.side-item { display: flex; gap: .65rem; align-items: flex-start; font-size: .8125rem; color: var(--sc-muted); }
+.side-item + .side-item { margin-top: .75rem; }
+.side-item i { color: var(--sc-slate); flex-shrink: 0; margin-top: .15rem; }
+.side-item b { color: var(--sc-navy-text); }
+@media (max-width: 991.98px) { .side-sticky { position: static; } }

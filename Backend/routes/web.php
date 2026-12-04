@@ -99,6 +99,10 @@ Route::prefix('super-admin')->name('super-admin.')->group(function () {
         return view('super-admin.schools.index');
     })->name('schools');
 
+    Route::get('/schools/create', function () {
+        return view('super-admin.schools.create');
+    })->name('schools.create');
+
     Route::get('/plans', function () {
         return view('super-admin.plans.index');
     })->name('plans');
