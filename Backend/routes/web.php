@@ -103,6 +103,10 @@ Route::prefix('super-admin')->name('super-admin.')->group(function () {
         return view('super-admin.plans.index');
     })->name('plans');
 
+    Route::get('/plans/create', function () {
+        return view('super-admin.plans.create');
+    })->name('plans.create');
+
     Route::get('/plan-addons', function () {
         return view('super-admin.add-ons.index');
     })->name('addons');
