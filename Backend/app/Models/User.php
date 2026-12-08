@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Schema;
 
 #[Fillable(['name', 'email', 'password', 'team_role', 'assigned_schools'])]
 #[Hidden(['password', 'remember_token'])]
@@ -64,6 +65,13 @@ class User extends Authenticatable
      */
     public static function availableTeamSchools(): array
     {
+        if (Schema::hasTable('schools')) {
+            $schoolNames = School::query()->orderBy('name')->pluck('name')->all();
+            if ($schoolNames !== []) {
+                return $schoolNames;
+            }
+        }
+
         return [
             'Sunrise Public School',
             'Green Valley Academy',
