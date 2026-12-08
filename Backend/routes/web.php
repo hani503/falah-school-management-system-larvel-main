@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\SubscriptionPlanController;
+use App\Http\Controllers\Admin\TeamMemberController;
 use Illuminate\Support\Facades\Route;
 
 // use App\Http\Controllers\StudentController;
@@ -120,13 +121,18 @@ Route::prefix('super-admin')->name('super-admin.')->group(function () {
         return view('super-admin.add-ons.index');
     })->name('addons');
 
-    Route::get('/team', function () {
-        return view('super-admin.team.index');
-    })->name('team');
-
-    Route::get('/team/create', function () {
-        return view('super-admin.team.create');
-    })->name('team.create');
+    Route::resource('team', TeamMemberController::class)
+        ->except(['show'])
+        ->names([
+            'index' => 'team',
+            'create' => 'team.create',
+            'store' => 'team.store',
+            'edit' => 'team.edit',
+            'update' => 'team.update',
+            'destroy' => 'team.destroy',
+        ]);
+    Route::post('/team/{team}/password-reset', [TeamMemberController::class, 'sendPasswordReset'])
+        ->name('team.password-reset');
 
     Route::get('/billing', function () {
         return view('super-admin.billing.index');

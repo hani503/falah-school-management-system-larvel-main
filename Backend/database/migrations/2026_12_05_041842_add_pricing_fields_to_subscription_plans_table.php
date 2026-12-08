@@ -23,6 +23,10 @@ return new class extends Migration
             DB::statement('ALTER TABLE subscription_plans ALTER COLUMN max_students DROP DEFAULT');
         } elseif ($driver === 'mysql' || $driver === 'mariadb') {
             DB::statement('ALTER TABLE subscription_plans MODIFY max_students INT UNSIGNED NULL DEFAULT NULL');
+        } else {
+            Schema::table('subscription_plans', function (Blueprint $table): void {
+                $table->unsignedInteger('max_students')->nullable()->default(null)->change();
+            });
         }
     }
 
@@ -37,6 +41,11 @@ return new class extends Migration
         } elseif ($driver === 'mysql' || $driver === 'mariadb') {
             DB::statement('UPDATE subscription_plans SET max_students = 200 WHERE max_students IS NULL');
             DB::statement('ALTER TABLE subscription_plans MODIFY max_students INT UNSIGNED NOT NULL DEFAULT 200');
+        } else {
+            DB::table('subscription_plans')->whereNull('max_students')->update(['max_students' => 200]);
+            Schema::table('subscription_plans', function (Blueprint $table): void {
+                $table->unsignedInteger('max_students')->nullable(false)->default(200)->change();
+            });
         }
 
         Schema::table('subscription_plans', function (Blueprint $table): void {

@@ -6,45 +6,198 @@
     <section class="sc-card">
         <div class="p-4 pb-3">
             <div class="page-head mb-3">
-                <h1 class="page-title mb-0">Superadmin Team<span class="count" id="total"></span></h1>
+                <h1 class="page-title mb-0">
+                    Superadmin Team
+                    <span class="count">{{ $counts['all'] }} total</span>
+                </h1>
                 <div class="d-flex gap-2">
-                    <button class="btn btn-outline-cyan btn-sm" data-bs-toggle="modal" data-bs-target="#guideModal"><i class="bi bi-question-circle-fill me-1"></i>Quick Guide</button>
-                    <a href="{{ route('super-admin.team.create') }}" class="btn btn-accent btn-sm"><i class="bi bi-plus-circle-fill me-1"></i>Add Team Member</a>
+                    <button type="button" class="btn btn-outline-cyan btn-sm" data-bs-toggle="modal" data-bs-target="#guideModal">
+                        <i class="bi bi-question-circle-fill me-1"></i>Quick Guide
+                    </button>
+                    <a href="{{ route('super-admin.team.create') }}" class="btn btn-accent btn-sm">
+                        <i class="bi bi-plus-circle-fill me-1"></i>Add Team Member
+                    </a>
                 </div>
             </div>
-            <div class="tabs-line mb-3" id="tabs"></div>
-            <div class="search-row">
-                <div class="input-group"><span class="input-group-text"><i class="bi bi-search"></i></span><input class="form-control" id="q" placeholder="Search name or email…"></div>
-                <select class="form-select" id="sort">
-                    <option value="">Sort</option>
-                    <option value="new">Newest first</option>
-                    <option value="old">Oldest first</option>
-                    <option value="az">Name A–Z</option>
-                    <option value="za">Name Z–A</option>
-                </select>
-                <button class="btn btn-primary px-4" id="go">Search</button>
+
+            @if (session('status'))
+                <div class="alert alert-success py-2 px-3 mb-3">{{ session('status') }}</div>
+            @endif
+
+            @if (session('error'))
+                <div class="alert alert-danger py-2 px-3 mb-3">{{ session('error') }}</div>
+            @endif
+
+            <div class="tabs-line mb-3">
+                @foreach (['all' => 'All', 'root' => 'Root', 'group' => 'Group Admin'] as $key => $label)
+                    <a href="{{ route('super-admin.team', array_merge(request()->except('page'), ['tab' => $key])) }}"
+                       class="{{ ($filters['tab'] ?? 'all') === $key ? 'active' : '' }}">
+                        {{ $label }}<small>{{ $counts[$key] ?? 0 }}</small>
+                    </a>
+                @endforeach
             </div>
+
+            <form method="GET" action="{{ route('super-admin.team') }}" class="search-row">
+                <input type="hidden" name="tab" value="{{ $filters['tab'] ?? 'all' }}">
+                <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input class="form-control" name="q" value="{{ $filters['q'] ?? '' }}" placeholder="Search name or email…">
+                </div>
+                <select class="form-select" name="sort" onchange="this.form.submit()">
+                    <option value="new" @selected(($filters['sort'] ?? 'new') === 'new')>Newest first</option>
+                    <option value="old" @selected(($filters['sort'] ?? '') === 'old')>Oldest first</option>
+                    <option value="az" @selected(($filters['sort'] ?? '') === 'az')>Name A–Z</option>
+                    <option value="za" @selected(($filters['sort'] ?? '') === 'za')>Name Z–A</option>
+                </select>
+                <button class="btn btn-primary px-4" type="submit">Search</button>
+                @if (($filters['q'] ?? '') !== '')
+                    <a href="{{ route('super-admin.team', ['tab' => $filters['tab'] ?? 'all', 'sort' => $filters['sort'] ?? 'new']) }}"
+                       class="btn btn-light">Clear</a>
+                @endif
+            </form>
         </div>
+
         <div class="table-responsive">
             <table class="table plan-table">
-                <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Role</th><th>Schools</th><th>Created</th><th class="text-end">Actions</th></tr></thead>
-                <tbody id="rows"></tbody>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Schools</th>
+                        <th>Created</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse ($members as $member)
+                        @php
+                            $isSelf = auth()->check() && auth()->id() === $member->id;
+                            $isLastRoot = $member->isRootSuperAdmin() && ($counts['root'] ?? 0) <= 1;
+                            $cannotDelete = $isSelf || $isLastRoot;
+                            $schools = $member->assigned_schools ?? [];
+                            $schoolCount = count($schools);
+                        @endphp
+                        <tr class="{{ str_ends_with(strtolower($member->email), '.invalid') ? 'flag' : '' }}">
+                            <td class="pid">#{{ $member->id }}</td>
+                            <td class="pname">
+                                {{ $member->name }}
+                                @if ($isSelf)
+                                    <span class="pill pill-solid-cyan sm ms-1">You</span>
+                                @endif
+                            </td>
+                            <td class="email">{{ $member->email }}</td>
+                            <td>
+                                @if ($member->isRootSuperAdmin())
+                                    <span class="pill pill-solid-grey">Root</span>
+                                @else
+                                    <span class="pill pill-solid-gold">Group Admin</span>
+                                @endif
+                            </td>
+                            <td class="muted-sm">
+                                @if ($member->isRootSuperAdmin())
+                                    Global Access
+                                @else
+                                    {{ $schoolCount }} {{ Str::plural('school', $schoolCount) }}
+                                @endif
+                            </td>
+                            <td class="text-muted">
+                                {{ $member->created_at ? $member->created_at->format('d M Y') : 'N/A' }}
+                            </td>
+                            <td class="text-end">
+                                <div class="dropdown">
+                                    <button class="btn-manage dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                        Manage
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end plan-menu">
+                                        <li>
+                                            <a class="dropdown-item" href="{{ route('super-admin.team.edit', $member) }}">
+                                                <i class="bi bi-pencil-square"></i>Edit Member
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <form method="POST" action="{{ route('super-admin.team.password-reset', $member) }}">
+                                                @csrf
+                                                <button type="submit" class="dropdown-item">
+                                                    <i class="bi bi-key-fill"></i>Send Password Reset
+                                                </button>
+                                            </form>
+                                        </li>
+                                        @if ($member->isGroupAdmin())
+                                            <li>
+                                                <button type="button"
+                                                        class="dropdown-item"
+                                                        data-bs-toggle="modal"
+                                                        data-bs-target="#schoolsModal"
+                                                        data-member-name="{{ $member->name }}"
+                                                        data-schools='@json($schools)'>
+                                                    <i class="bi bi-bank2"></i>Assigned Schools ({{ $schoolCount }})
+                                                </button>
+                                            </li>
+                                        @endif
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li>
+                                            @if ($cannotDelete)
+                                                <span class="dropdown-item danger disabled" title="{{ $isSelf ? 'Cannot delete your own account' : 'Cannot delete the last Root Superadmin' }}">
+                                                    <i class="bi bi-trash3-fill"></i>Delete
+                                                    <i class="bi bi-lock-fill ms-auto text-muted"></i>
+                                                </span>
+                                            @else
+                                                <button type="button"
+                                                        class="dropdown-item danger"
+                                                        data-bs-toggle="modal"
+                                                        data-bs-target="#delModal"
+                                                        data-delete-url="{{ route('super-admin.team.destroy', $member) }}"
+                                                        data-delete-name="{{ $member->name }}"
+                                                        data-delete-email="{{ $member->email }}">
+                                                    <i class="bi bi-trash3-fill"></i>Delete
+                                                </button>
+                                            @endif
+                                        </li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="7" class="text-center text-muted small py-4">
+                                <i class="bi bi-person-x fs-3 d-block mb-1"></i>
+                                No team members match your search.
+                            </td>
+                        </tr>
+                    @endforelse
+                </tbody>
             </table>
         </div>
-        <div class="text-center text-muted small p-4 d-none" id="empty"><i class="bi bi-person-x fs-3 d-block mb-1"></i>No team members match your search.</div>
-        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 p-3 border-top">
-            <small class="text-muted" id="range"></small>
-            <ul class="pagination pagination-sm" id="pager"></ul>
-        </div>
+
+        @if ($members->total() > 0)
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 p-3 border-top">
+                <small class="text-muted">
+                    Showing {{ $members->firstItem() }}–{{ $members->lastItem() }} of {{ $members->total() }}
+                </small>
+                @if ($members->hasPages())
+                    {{ $members->links() }}
+                @endif
+            </div>
+        @endif
     </section>
 
     <div class="modal fade" id="guideModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content guide-card" style="border-radius:16px">
-                <div class="modal-header"><h5 class="modal-title">Permissions Guide</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+                <div class="modal-header">
+                    <h5 class="modal-title">Permissions Guide</h5>
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
                 <div class="modal-body">
-                    <div class="blk"><h4><span class="dot-slate"></span>Root Superadmin</h4>Full control over the entire ecosystem. Can manage billing, servers and all global settings.</div>
-                    <div class="blk"><h4><span class="dot-gold"></span>Group Admin</h4>For multi-branch owners, regional managers, franchise partners and support staff.
+                    <div class="blk">
+                        <h4><span class="dot-slate"></span>Root Superadmin</h4>
+                        Full control over the entire ecosystem. Can manage billing, servers and all global settings.
+                    </div>
+                    <div class="blk">
+                        <h4><span class="dot-gold"></span>Group Admin</h4>
+                        For multi-branch owners, regional managers, franchise partners and support staff.
                         <ul>
                             <li>Access only to assigned schools.</li>
                             <li>Gets the Branch Overview dashboard comparing those schools.</li>
@@ -57,93 +210,79 @@
         </div>
     </div>
 
-    <div class="modal fade" id="delModal" tabindex="-1">
+    <div class="modal fade" id="schoolsModal" tabindex="-1">
         <div class="modal-dialog modal-dialog-centered">
             <div class="modal-content" style="border-radius:16px">
-                <div class="modal-header border-0"><h5 class="modal-title"><i class="bi bi-trash3-fill text-danger me-2"></i>Delete team member</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
-                <div class="modal-body pt-0 small" id="delText"></div>
-                <div class="modal-footer border-0"><button class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button class="btn btn-danger" id="delOk">Delete</button></div>
+                <div class="modal-header border-0">
+                    <h5 class="modal-title"><i class="bi bi-bank2 me-2" style="color:var(--sc-cyan)"></i>Assigned Schools</h5>
+                    <button class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body pt-0">
+                    <p class="small text-muted mb-2" id="schoolsSubtitle"></p>
+                    <ul class="list-group list-group-flush small" id="schoolsModalList"></ul>
+                </div>
             </div>
         </div>
     </div>
 
-    <div class="toast-container position-fixed bottom-0 end-0 p-3"><div class="toast text-bg-success border-0" id="toast"><div class="toast-body"><i class="bi bi-check-circle-fill me-1"></i><span id="toastMsg"></span></div></div></div>
+    <div class="modal fade" id="delModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <form method="POST" action="#" class="modal-content" id="delForm" style="border-radius:16px">
+                @csrf
+                @method('DELETE')
+                <div class="modal-header border-0">
+                    <h5 class="modal-title"><i class="bi bi-trash3-fill text-danger me-2"></i>Delete team member</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body pt-0 small" id="delText"></div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </div>
+            </form>
+        </div>
+    </div>
 @endsection
 
 @push('scripts')
 <script>
-const $ = s => document.querySelector(s);
-
-let team = [
-    {id:37646, name:"Ogbuanu Chidozie Chidi Abuja", email:"glohewsofficial@gmail.com", role:"root", created:"2026-10-21"},
-    {id:37862, name:"Probe User 042", email:"probe.user.042@example.invalid", role:"root", created:"2026-11-30"},
-    {id:7730,  name:"Raghav Raghuvanshi", email:"raghava@yahoomail.com", role:"root", created:"2026-08-08"},
-    {id:28932, name:"Raghu", email:"raghu@gmail.com", role:"root", created:"2026-08-20"},
-    {id:37664, name:"rem", email:"ww@mailinator.com", role:"root", created:"2026-10-23"},
-    {id:37860, name:"SA-PLAT-PROBE", email:"sa-plat-probe@example.test", role:"root", created:"2026-11-30"},
-    {id:1,     name:"Super Admin", email:"superadmin@example.com", role:"root", created:null, me:true},
-    {id:36508, name:"uday karmakar", email:"uday@gmail.com", role:"root", created:"2026-09-14"},
-    {id:35798, name:"Vikash", email:"vikash@gmail.com", role:"root", created:"2026-09-04"},
-    {id:34120, name:"Neha Kapoor", email:"neha.kapoor@example.com", role:"root", created:"2026-07-12"},
-    {id:37010, name:"Priya Nair", email:"priya.nair@sunriseschools.in", role:"group", schools:3, created:"2026-11-02"},
-    {id:36844, name:"Mohammed Faisal", email:"faisal@greenvalley.edu", role:"group", schools:5, created:"2026-10-19"},
-    {id:36120, name:"Anita Desai", email:"anita.desai@brightfuture.org", role:"group", schools:2, created:"2026-09-28"},
-    {id:35511, name:"Rohan Mehta", email:"rohan@kidzonefranchise.com", role:"group", schools:8, created:"2026-08-30"},
-    {id:34905, name:"Sunita Rao", email:"sunita.rao@southregion.in", role:"group", schools:4, created:"2026-08-11"},
-    {id:33702, name:"Arjun Patel", email:"arjun.patel@patelgroup.in", role:"group", schools:6, created:"2026-07-22"},
-    {id:32258, name:"Lakshmi Iyer", email:"lakshmi@supportdesk.in", role:"group", schools:1, created:"2026-07-05"},
-    {id:31090, name:"Kabir Singh", email:"kabir.singh@franchise.in", role:"group", schools:3, created:"2026-06-18"}
-];
-let tab = "all", page = 1, delId = null;
-const PER = 10;
-const fmt = d => d ? new Date(d).toLocaleDateString("en-GB", {day:"2-digit", month:"short", year:"numeric"}) : "N/A";
-const tabDefs = [["all","All",()=>true],["root","Root",m=>m.role==="root"],["group","Group Admin",m=>m.role==="group"]];
-const editUrl = @json(route('super-admin.team.create'));
-
-function render() {
-    $("#total").textContent = team.length + " total";
-    $("#tabs").innerHTML = tabDefs.map(t => `<button data-t="${t[0]}" class="${tab===t[0]?"active":""}">${t[1]}<small>${team.filter(t[2]).length}</small></button>`).join("");
-    const q = $("#q").value.trim().toLowerCase(), by = $("#sort").value;
-    let list = team.filter(tabDefs.find(t => t[0] === tab)[2]).filter(m => (m.name + " " + m.email).toLowerCase().includes(q));
-    if (by) list = [...list].sort((a,b) => by==="az" ? a.name.localeCompare(b.name) : by==="za" ? b.name.localeCompare(a.name)
-                     : by==="new" ? new Date(b.created||0) - new Date(a.created||0) : new Date(a.created||0) - new Date(b.created||0));
-    const pages = Math.max(1, Math.ceil(list.length / PER)); page = Math.min(page, pages);
-    const slice = list.slice((page - 1) * PER, page * PER);
-    $("#empty").classList.toggle("d-none", list.length > 0);
-    $("#range").textContent = list.length ? `Showing ${(page-1)*PER + 1}–${(page-1)*PER + slice.length} of ${list.length}` : "";
-    $("#pager").innerHTML = pages < 2 ? "" : Array.from({length: pages}, (_, i) => `<li class="page-item ${i+1===page?"active":""}"><a class="page-link" href="#" data-p="${i+1}">${i+1}</a></li>`).join("");
-    $("#rows").innerHTML = slice.map(m => `<tr class="${m.email.endsWith(".invalid") ? "flag" : ""}">
-        <td class="pid">#${m.id}</td>
-        <td class="pname">${m.name}${m.me ? ' <span class="pill pill-solid-cyan sm ms-1">You</span>' : ""}</td>
-        <td class="email">${m.email}</td>
-        <td>${m.role === "root" ? '<span class="pill pill-solid-grey">Root</span>' : '<span class="pill pill-solid-gold">Group Admin</span>'}</td>
-        <td class="muted-sm">${m.role === "root" ? "Global Access" : m.schools + " school" + (m.schools > 1 ? "s" : "")}</td>
-        <td class="text-muted">${fmt(m.created)}</td>
-        <td class="text-end"><div class="dropdown"><button class="btn-manage dropdown-toggle" data-bs-toggle="dropdown">Manage</button>
-            <ul class="dropdown-menu dropdown-menu-end plan-menu">
-                <li><a class="dropdown-item" href="${editUrl}?edit=${m.id}"><i class="bi bi-pencil-square"></i>Edit Member</a></li>
-                <li><a class="dropdown-item" href="#" data-reset="${m.id}"><i class="bi bi-key-fill"></i>Send Password Reset</a></li>
-                ${m.role === "group" ? `<li><a class="dropdown-item" href="#"><i class="bi bi-bank2"></i>Assigned Schools (${m.schools})</a></li>` : ""}
-                <li><hr class="dropdown-divider"></li>
-                <li>${m.me ? '<span class="dropdown-item danger disabled"><i class="bi bi-trash3-fill"></i>Delete<i class="bi bi-lock-fill ms-auto text-muted"></i></span>'
-                           : `<a class="dropdown-item danger" href="#" data-del="${m.id}"><i class="bi bi-trash3-fill"></i>Delete</a>`}</li>
-            </ul></div></td></tr>`).join("");
-}
-const toast = msg => { $("#toastMsg").textContent = msg; bootstrap.Toast.getOrCreateInstance($("#toast")).show(); };
-$("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { tab = b.dataset.t; page = 1; render(); } });
-$("#pager").addEventListener("click", e => { const a = e.target.closest("[data-p]"); if (a) { e.preventDefault(); page = +a.dataset.p; render(); } });
-["input","change"].forEach(ev => { $("#q").addEventListener(ev, () => { page = 1; render(); }); });
-$("#sort").addEventListener("change", render); $("#go").addEventListener("click", () => { page = 1; render(); });
-$("#rows").addEventListener("click", e => {
-    const r = e.target.closest("[data-reset]"), d = e.target.closest("[data-del]");
-    if (r) { e.preventDefault(); toast(`Password reset email sent to ${team.find(m => m.id === +r.dataset.reset).email}`); }
-    if (d) { e.preventDefault(); const m = team.find(x => x.id === +d.dataset.del); delId = m.id;
-        $("#delText").innerHTML = `Remove <b>${m.name}</b> (${m.email}) from the superadmin team? They will lose access immediately.`;
-        bootstrap.Modal.getOrCreateInstance($("#delModal")).show(); }
+const delModal = document.getElementById('delModal');
+delModal?.addEventListener('show.bs.modal', (event) => {
+    const trigger = event.relatedTarget;
+    if (!trigger) return;
+    document.getElementById('delForm').action = trigger.dataset.deleteUrl || '#';
+    const name = trigger.dataset.deleteName || '';
+    const email = trigger.dataset.deleteEmail || '';
+    const delText = document.getElementById('delText');
+    delText.textContent = '';
+    delText.append('Remove ');
+    const strong = document.createElement('b');
+    strong.textContent = name;
+    delText.append(strong, ` (${email}) from the superadmin team? They will lose access immediately.`);
 });
-$("#delOk").addEventListener("click", () => {
-    team = team.filter(m => m.id !== delId); bootstrap.Modal.getInstance($("#delModal")).hide(); render(); toast("Team member deleted.");
+
+const schoolsModal = document.getElementById('schoolsModal');
+schoolsModal?.addEventListener('show.bs.modal', (event) => {
+    const trigger = event.relatedTarget;
+    if (!trigger) return;
+    const memberName = trigger.dataset.memberName || '';
+    const schools = JSON.parse(trigger.dataset.schools || '[]');
+    document.getElementById('schoolsSubtitle').textContent = `${memberName} can access ${schools.length} assigned ${schools.length === 1 ? 'school' : 'schools'}:`;
+    const list = document.getElementById('schoolsModalList');
+    list.innerHTML = '';
+    if (schools.length === 0) {
+        const li = document.createElement('li');
+        li.className = 'list-group-item text-muted';
+        li.textContent = 'No schools assigned.';
+        list.appendChild(li);
+        return;
+    }
+    schools.forEach((school) => {
+        const li = document.createElement('li');
+        li.className = 'list-group-item px-0';
+        li.textContent = school;
+        list.appendChild(li);
+    });
 });
-render();
 </script>
 @endpush

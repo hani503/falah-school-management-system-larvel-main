@@ -42,4 +42,23 @@ class UserFactory extends Factory
             'email_verified_at' => null,
         ]);
     }
+
+    public function rootAdmin(): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'team_role' => 'root',
+            'assigned_schools' => [],
+        ]);
+    }
+
+    /**
+     * @param  list<string>  $schools
+     */
+    public function groupAdmin(array $schools = ['Sunrise Public School', 'Green Valley Academy']): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'team_role' => 'group',
+            'assigned_schools' => array_values($schools),
+        ]);
+    }
 }
