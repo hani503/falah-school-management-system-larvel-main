@@ -16,14 +16,19 @@ class SubscriptionPlanController extends Controller
     {
         $search = trim((string) $request->query('q', ''));
         $tab = (string) $request->query('tab', 'all');
+        if (! in_array($tab, ['all', 'paid', 'trial', 'popular', 'private'], true)) {
+            $tab = 'all';
+        }
         $sort = (string) $request->query('sort', 'id');
 
         $plansQuery = SubscriptionPlan::query();
 
         if ($search !== '') {
-            $plansQuery->where(function ($query) use ($search): void {
-                $query->where('name', 'like', "%{$search}%")
-                    ->orWhere('billing_model', 'like', "%{$search}%");
+            $needle = '%'.Str::lower($search).'%';
+            $plansQuery->where(function ($query) use ($needle): void {
+                $query->whereRaw('LOWER(name) LIKE ?', [$needle])
+                    ->orWhereRaw('LOWER(billing_model) LIKE ?', [$needle])
+                    ->orWhereRaw("LOWER(COALESCE(description, '')) LIKE ?", [$needle]);
             });
         }
 
@@ -158,7 +163,7 @@ class SubscriptionPlanController extends Controller
 
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
-            'billing_model' => ['required', Rule::in(['flat', 'per_student', 'tiered', 'hybrid'])],
+            'billing_model' => ['required', Rule::in(SubscriptionPlan::BILLING_MODELS)],
             'max_students' => [
                 Rule::requiredIf(in_array($billingModel, ['flat', 'tiered'], true)),
                 'nullable',
@@ -176,10 +181,20 @@ class SubscriptionPlanController extends Controller
                 Rule::requiredIf($isTrial),
                 'nullable',
                 'integer',
-                'min:1',
+                $isTrial ? 'min:1' : 'min:0',
             ],
-            'monthly_price' => ['required', 'numeric', 'min:0'],
-            'yearly_price' => ['required', 'numeric', 'min:0'],
+            'monthly_price' => [
+                Rule::requiredIf(! $isTrial),
+                'nullable',
+                'numeric',
+                'min:0',
+            ],
+            'yearly_price' => [
+                Rule::requiredIf(! $isTrial),
+                'nullable',
+                'numeric',
+                'min:0',
+            ],
             'unit_rate_monthly' => [
                 Rule::requiredIf($billingModel === 'hybrid' && ! $isTrial),
                 'nullable',
@@ -194,16 +209,7 @@ class SubscriptionPlanController extends Controller
             ],
             'allow_overage' => ['nullable', 'boolean'],
             'addons' => ['nullable', 'array'],
-            'addons.*' => ['string', Rule::in([
-                'whatsapp',
-                'priority_support',
-                'online_exams',
-                'transport',
-                'accounts_finance',
-                'hostel',
-                'seat_pack',
-                'study_center',
-            ])],
+            'addons.*' => ['string', Rule::in(SubscriptionPlan::addonKeys())],
             'modules' => ['nullable', 'array'],
             'modules.*' => ['string', 'regex:/^[a-z0-9_-]+$/', 'max:100'],
             'description' => ['nullable', 'string', 'max:2000'],
@@ -220,7 +226,9 @@ class SubscriptionPlanController extends Controller
         $validated['is_popular'] = $request->boolean('is_popular');
         $validated['is_trial'] = $request->boolean('is_trial');
         $validated['is_public'] = $request->boolean('is_public');
-        $validated['trial_days'] = $isTrial ? max(1, (int) ($validated['trial_days'] ?? 14)) : (int) ($validated['trial_days'] ?? 0);
+        $validated['trial_days'] = $isTrial ? max(1, (int) ($validated['trial_days'] ?? 14)) : 0;
+        $validated['monthly_price'] = (float) ($validated['monthly_price'] ?? 0);
+        $validated['yearly_price'] = (float) ($validated['yearly_price'] ?? 0);
 
         if ($billingModel === 'hybrid') {
             $validated['included_students'] = (int) $validated['included_students'];
