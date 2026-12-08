@@ -6,7 +6,7 @@
     <div class="page-head">
         <div>
             <a href="{{ route('super-admin.schools') }}" class="small text-muted text-decoration-none no-print"><i class="bi bi-arrow-left me-1"></i>Back to Schools</a>
-            <h1 class="page-title mb-0 mt-1">Analytics for: <span id="schoolName">{{ request('name', 'School') }}</span></h1>
+            <h1 class="page-title mb-0 mt-1">Analytics for: <span id="schoolName">{{ isset($school) ? $school->name : request('name', 'School') }}</span></h1>
         </div>
         <div class="d-flex gap-2 no-print">
             <button class="btn btn-slate-red" id="exPdf"><i class="bi bi-file-earmark-pdf-fill me-2"></i>Export PDF</button>
@@ -113,9 +113,11 @@ const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s)
 const P = {slate:"#46566b", dark:"#2f3b4d", cyan:"#2fb8e6", gold:"#edc47c", coral:"#f0956b", red:"#e5566a", grey:"#8a94a6", light:"#c9d1dd"};
 const params = new URLSearchParams(location.search);
 const data = {
-  name: params.get("name") || @json(request('name', 'YUG INTERNATIONAL SCHOOL')),
+  name: params.get("name") || @json(isset($school) ? $school->name : request('name', 'YUG INTERNATIONAL SCHOOL')),
   students: 311, staff: 7, collected: 1451800, due: 5078501, discount: 87100,
-  plan: "Enterprise Plan", ends: "2027-02-26", limit: 15000,
+  plan: @json(isset($school) ? $school->resolvedPlanName() : 'Enterprise Plan'),
+  ends: @json(isset($school) && $school->subscription_expires_at ? $school->subscription_expires_at->format('Y-m-d') : '2027-02-26'),
+  limit: @json(isset($school) && $school->plan?->max_students ? $school->plan->max_students : 15000),
   attendance: {present: 0, total: 475},
   admissions: [0, 280, 0, 0, 0, 0, 0, 0, 0, 0, 18, 12],
   users: [["student",311,P.slate],["parent",298,P.red],["teacher",5,P.cyan],["accountant",1,P.gold],["librarian",1,P.coral],["receptionist",1,P.grey],["school_admin",1,P.dark]],

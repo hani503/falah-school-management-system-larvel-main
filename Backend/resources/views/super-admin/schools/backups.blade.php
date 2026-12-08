@@ -4,7 +4,7 @@
 
 @section('content')
     <div class="page-head">
-        <h1 class="page-title mb-0">Manage Backups: <span id="schoolName">{{ request('name', 'School') }}</span></h1>
+        <h1 class="page-title mb-0">Manage Backups: <span id="schoolName">{{ isset($school) ? $school->name : request('name', 'School') }}</span></h1>
         <a href="{{ route('super-admin.schools') }}" class="btn btn-primary"><i class="bi bi-arrow-left me-2"></i>Back to Schools</a>
     </div>
 
@@ -15,7 +15,7 @@
         </div>
         <div class="p-4">
             <p class="text-muted mb-3">Pull a backup that was sent off-site back onto this server. Downloading <b class="text-body">adds</b> it to the Available Backups list below — it never deletes or overwrites existing backups. After it downloads, use <b class="text-body">Dry Run</b> then <b class="text-body">Restore</b> as usual.</p>
-            <div class="callout mb-3"><b>Total-disaster / manual recovery:</b> if this server is gone, download the <span class="code-inline">.zip</span> straight from your Cloudflare/Backblaze dashboard and drop it into <span class="code-inline" id="path">storage/app/backups/school-backups/school_{{ request()->route('school', '1') }}/</span> on the new server — it appears here and restores normally. Telegram copies (database-only) are downloaded from the chat the same way.</div>
+            <div class="callout mb-3"><b>Total-disaster / manual recovery:</b> if this server is gone, download the <span class="code-inline">.zip</span> straight from your Cloudflare/Backblaze dashboard and drop it into <span class="code-inline" id="path">storage/app/backups/school-backups/school_{{ isset($school) ? $school->id : request()->route('school', '1') }}/</span> on the new server — it appears here and restores normally. Telegram copies (database-only) are downloaded from the chat the same way.</div>
             <div id="offsite" class="text-muted"><i class="bi bi-info-circle-fill me-1"></i>Click “Load off-site backups” to see what’s stored in this school’s R2 / Backblaze.</div>
         </div>
     </section>
@@ -46,8 +46,8 @@ const $ = s => document.querySelector(s);
 
 const DEMO_MODE = true;
 const params = new URLSearchParams(location.search);
-const schoolId = @json(request()->route('school', '1'));
-$("#schoolName").textContent = params.get("name") || @json(request('name', 'School'));
+const schoolId = @json(isset($school) ? $school->id : request()->route('school', '1'));
+$("#schoolName").textContent = params.get("name") || @json(isset($school) ? $school->name : request('name', 'School'));
 $("#path").textContent = `storage/app/backups/school-backups/school_${schoolId}/`;
 
 let backups = [

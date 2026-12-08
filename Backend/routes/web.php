@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\SchoolController;
 use App\Http\Controllers\Admin\SubscriptionPlanController;
 use App\Http\Controllers\Admin\TeamMemberController;
 use Illuminate\Support\Facades\Route;
@@ -98,21 +99,22 @@ Route::prefix('super-admin')->name('super-admin.')->group(function () {
         return view('super-admin.profile');
     })->name('profile');
 
-    Route::get('/schools', function () {
-        return view('super-admin.schools.index');
-    })->name('schools');
-
-    Route::get('/schools/create', function () {
-        return view('super-admin.schools.create');
-    })->name('schools.create');
-
-    Route::get('/schools/{school}/analytics', function (string $school) {
-        return view('super-admin.schools.analytics');
-    })->name('schools.analytics');
-
-    Route::get('/schools/{school}/backups', function (string $school) {
-        return view('super-admin.schools.backups');
-    })->name('schools.backups');
+    Route::resource('schools', SchoolController::class)
+        ->except(['show'])
+        ->names([
+            'index' => 'schools',
+            'create' => 'schools.create',
+            'store' => 'schools.store',
+            'edit' => 'schools.edit',
+            'update' => 'schools.update',
+            'destroy' => 'schools.destroy',
+        ]);
+    Route::post('/schools/{school}/security-reset', [SchoolController::class, 'securityReset'])
+        ->name('schools.security-reset');
+    Route::get('/schools/{school}/analytics', [SchoolController::class, 'analytics'])
+        ->name('schools.analytics');
+    Route::get('/schools/{school}/backups', [SchoolController::class, 'backups'])
+        ->name('schools.backups');
 
     Route::resource('plans', SubscriptionPlanController::class)
         ->except(['show'])
