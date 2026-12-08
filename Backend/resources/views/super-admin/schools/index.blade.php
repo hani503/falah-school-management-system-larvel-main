@@ -120,7 +120,12 @@
                                             </a>
                                         </li>
                                         <li>
-                                            <a class="dropdown-item" href="{{ route('super-admin.billing') }}">
+                                            <a class="dropdown-item" href="{{ route('super-admin.schools.explorer', $school) }}">
+                                                <i class="bi bi-table"></i>Data Explorer
+                                            </a>
+                                        </li>
+                                        <li>
+                                            <a class="dropdown-item" href="{{ route('super-admin.schools.billing', $school) }}">
                                                 <i class="bi bi-file-earmark-text-fill"></i>Billing
                                             </a>
                                         </li>
