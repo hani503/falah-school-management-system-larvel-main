@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\Admin\SubscriptionPlanController;
 use Illuminate\Support\Facades\Route;
-//use App\Http\Controllers\StudentController;
+
+// use App\Http\Controllers\StudentController;
 
 /*
 |--------------------------------------------------------------------------
@@ -28,8 +30,8 @@ Route::prefix('school-manager')->name('school-manager.')->group(function () {
         return view('school-manager.students.index');
     })->name('students');
 
-// Route::get('/students', [StudentController::class, 'index'])
-//     ->name('students.index');
+    // Route::get('/students', [StudentController::class, 'index'])
+    //     ->name('students.index');
 
     Route::get('/teachers', function () {
         return view('school-manager.teachers.index');
@@ -99,13 +101,16 @@ Route::prefix('super-admin')->name('super-admin.')->group(function () {
         return view('super-admin.schools.index');
     })->name('schools');
 
-    Route::get('/plans', function () {
-        return view('super-admin.plans.index');
-    })->name('plans');
-
-    Route::get('/plans/create', function () {
-        return view('super-admin.plans.create');
-    })->name('plans.create');
+    Route::resource('plans', SubscriptionPlanController::class)
+        ->except(['show'])
+        ->names([
+            'index' => 'plans',
+            'create' => 'plans.create',
+            'store' => 'plans.store',
+            'edit' => 'plans.edit',
+            'update' => 'plans.update',
+            'destroy' => 'plans.destroy',
+        ]);
 
     Route::get('/plan-addons', function () {
         return view('super-admin.add-ons.index');
@@ -159,3 +164,10 @@ Route::prefix('super-admin')->name('super-admin.')->group(function () {
         return view('super-admin.blog.index');
     })->name('blog');
 });
+
+Route::middleware(['auth'])
+    ->prefix('admin')
+    ->name('admin.')
+    ->group(function (): void {
+        Route::resource('subscription-plans', SubscriptionPlanController::class)->only(['index', 'create', 'store']);
+    });
