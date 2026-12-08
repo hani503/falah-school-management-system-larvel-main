@@ -450,3 +450,33 @@
 .type-filter button.active { background: #fff; color: var(--sc-slate-dark); box-shadow: var(--sc-shadow); }
 .graph-legend { display: flex; gap: 1rem; font-size: .75rem; justify-content: center; margin-bottom: .5rem; }
 .graph-legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: .4rem; background: var(--c); }
+
+/* ===== Billing profile + Invoices ===== */
+.note-bar { display: flex; gap: .7rem; align-items: center; background: var(--sc-surface-soft); border: 1px solid var(--sc-border); border-radius: var(--sc-radius-md); padding: .7rem 1rem; font-size: .9375rem; }
+.note-bar i { color: var(--sc-cyan); }
+.plan-form .form-label small { font-weight: 400; color: var(--sc-muted); font-size: .75rem; margin-left: .3rem; }
+.preview-label { font-size: .6875rem; text-transform: uppercase; letter-spacing: .03em; color: var(--sc-muted); margin-bottom: .35rem; }
+.preview-name { font-weight: 700; font-size: 1.05rem; }
+.preview-sub { color: var(--sc-muted); font-size: .9375rem; }
+.preview-small { font-size: .75rem; color: var(--sc-navy-text); line-height: 1.6; }
+.preview-block { padding: 1rem 0; border-bottom: 1px solid var(--sc-border); }
+.preview-block:last-child { border-bottom: 0; padding-bottom: 0; }
+.sticky-side { position: sticky; top: 1rem; }
+
+.combo { position: relative; }
+.combo-list { position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + 4px); background: #fff; border: 1px solid var(--sc-border); border-radius: var(--sc-radius-md); max-height: 230px; overflow: auto; box-shadow: 0 10px 30px rgba(47,59,77,.15); display: none; }
+.combo-list.show { display: block; }
+.combo-list div { padding: .5rem .85rem; font-size: .875rem; cursor: pointer; }
+.combo-list div:hover, .combo-list div.on { background: var(--sc-surface-soft); }
+.combo-list small { color: var(--sc-muted); margin-left: .4rem; }
+
+.lines-table { margin: 0; font-size: .875rem; }
+.lines-table thead th { background: var(--sc-surface-soft); font-size: .8125rem; font-weight: 700; padding: .8rem .75rem; border-bottom: 1px solid var(--sc-border); white-space: nowrap; }
+.lines-table td { padding: .6rem .75rem; border-color: var(--sc-border); vertical-align: middle; }
+.lines-table .form-control, .lines-table .form-select { font-size: .8125rem; padding: .4rem .6rem; }
+.lines-table .rm { border: 0; background: transparent; color: var(--sc-red); font-size: 1rem; }
+.tot-row { display: flex; justify-content: space-between; font-size: .875rem; padding: .35rem 0; }
+.tot-row.grand { font-size: 1.1rem; font-weight: 800; border-top: 1px solid var(--sc-border); margin-top: .4rem; padding-top: .75rem; }
+.err-text { color: var(--sc-red); font-size: .75rem; display: flex; gap: .4rem; align-items: center; }
+.btn-block-outline { width: 100%; background: #fff; border: 1px solid var(--sc-slate); color: var(--sc-slate-dark); font-weight: 600; padding: .55rem; border-radius: 8px; }
+.btn-block-outline:hover { background: var(--sc-slate); color: #fff; }

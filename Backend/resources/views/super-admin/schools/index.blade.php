@@ -100,7 +100,7 @@ function render() {
                 <li><a class="dropdown-item" href="${schoolBase}/${s.id}/analytics?name=${encodeURIComponent(s.name)}"><i class="bi bi-graph-up-arrow"></i>Analytics</a></li>
                 <li><a class="dropdown-item" href="${schoolBase}/${s.id}/backups?name=${encodeURIComponent(s.name)}"><i class="bi bi-database-fill"></i>Backups</a></li>
                 <li><a class="dropdown-item" href="${schoolBase}/${s.id}/explorer?name=${encodeURIComponent(s.name)}"><i class="bi bi-table"></i>Data Explorer</a></li>
-                <li><a class="dropdown-item" href="#"><i class="bi bi-file-earmark-text-fill"></i>Billing</a></li>
+                <li><a class="dropdown-item" href="${schoolBase}/${s.id}/billing?name=${encodeURIComponent(s.name)}"><i class="bi bi-file-earmark-text-fill"></i>Billing</a></li>
                 <li><hr class="dropdown-divider"></li>
                 <li><a class="dropdown-item" href="#" data-login="${s.id}"><i class="bi bi-box-arrow-in-right"></i>Login to Dashboard</a></li>
                 <li><a class="dropdown-item" href="${editUrl}?edit=${s.id}"><i class="bi bi-pencil-square"></i>Edit Settings</a></li>
