@@ -1,134 +1,95 @@
-@extends('layouts.app')
+@extends($isPreview ? 'layouts.super-admin' : 'layouts.app')
 
-@section('title', 'Dashboard')
-@section('page-title', 'Dashboard')
+@section('title', $school->name . ' Dashboard')
+@section('page-title', 'School Dashboard')
 
 @section('content')
-    <!-- Stats -->
-    <section class="row g-3">
-      <div class="col-6 col-xl-3"><div class="sc-card stat-card"><div class="stat-icon"><i class="bi bi-mortarboard-fill ic-cyan"></i></div><div><div class="stat-label">Students</div><div class="stat-value">12478</div></div></div></div>
-      <div class="col-6 col-xl-3"><div class="sc-card stat-card"><div class="stat-icon"><i class="bi bi-easel-fill ic-coral"></i></div><div><div class="stat-label">Teachers</div><div class="stat-value">478</div></div></div></div>
-      <div class="col-6 col-xl-3"><div class="sc-card stat-card"><div class="stat-icon"><i class="bi bi-people-fill ic-slate"></i></div><div><div class="stat-label">Parents</div><div class="stat-value">8908</div></div></div></div>
-      <div class="col-6 col-xl-3"><div class="sc-card stat-card"><div class="stat-icon"><i class="bi bi-wallet2 ic-gold"></i></div><div><div class="stat-label">Earnings</div><div class="stat-value">$42.8k</div></div></div></div>
-    </section>
-
-    <div class="row g-3">
-      <!-- Left column -->
-      <div class="col-xl-9 d-flex flex-column gap-3">
-
-        <!-- Total earnings -->
-        <section class="sc-card card-body">
-          <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-            <h2 class="card-title mb-0">Total Earnings</h2>
-            <div class="d-flex align-items-center gap-3 small">
-              <span><span class="chart-legend-dot dot-earnings"></span>Earnings</span>
-              <span><span class="chart-legend-dot dot-expense"></span>Expense</span>
-              <span class="dots-menu">•••</span>
+    <div class="container-fluid px-0">
+        @if ($isPreview)
+            <div class="alert alert-info d-flex justify-content-between align-items-center gap-3">
+                <span><i class="bi bi-eye me-2"></i>Super-admin preview for <strong>{{ $school->name }}</strong></span>
+                <a class="btn btn-sm btn-outline-primary flex-shrink-0" href="{{ route('super-admin.schools') }}">Back to schools</a>
             </div>
-          </div>
-          <div class="text-end mb-2"><button class="btn-year">2022 <i class="bi bi-chevron-down"></i></button></div>
-          <div class="bar-chart">
-            <div class="bar-axis"><span>40K</span><span>30K</span><span>20K</span><span>10K</span><span>0</span></div>
-            <div class="bar-plot"><div class="grid-lines"></div><div class="bar-groups" id="bars"></div></div>
-          </div>
-        </section>
+        @endif
 
-        <div class="row g-3">
-          <!-- Top performer -->
-          <div class="col-lg-7">
-            <section class="sc-card card-body h-100">
-              <div class="d-flex justify-content-between align-items-center">
-                <h2 class="card-title mb-0">Top Performer</h2><span class="dots-menu">•••</span>
-              </div>
-              <ul class="nav nav-tabs mt-3">
-                <li class="nav-item"><a class="nav-link active" href="#">Week</a></li>
-                <li class="nav-item"><a class="nav-link" href="#">Month</a></li>
-                <li class="nav-item"><a class="nav-link" href="#">Year</a></li>
-              </ul>
-              <div class="table-responsive">
-                <table class="table align-middle mb-0">
-                  <thead><tr><th>Photo</th><th>Name</th><th>ID Number</th><th>Standard</th><th>Rank</th></tr></thead>
-                  <tbody>
-                    <tr><td><span class="avatar-initial">ES</span></td><td>Enos Schimel</td><td class="text-muted">ID : 4278</td><td>6th Class</td><td class="rank-cell"><div class="rank-text">98.68%</div><div class="rank-bar"></div></td></tr>
-                    <tr><td><span class="avatar-initial">CB</span></td><td>Cayla Bergnaum</td><td class="text-muted">ID : 2347</td><td>8th Class</td><td class="rank-cell"><div class="rank-text">98.22%</div><div class="rank-bar"></div></td></tr>
-                    <tr><td><span class="avatar-initial">KH</span></td><td>Kathryn Hahn</td><td class="text-muted">ID : 5940</td><td>5th Class</td><td class="rank-cell"><div class="rank-text">97.00%</div><div class="rank-bar"></div></td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </section>
-          </div>
-
-          <!-- Attendance -->
-          <div class="col-lg-5">
-            <section class="sc-card card-body h-100">
-              <div class="d-flex justify-content-between align-items-center">
-                <h2 class="card-title mb-0">Attendance</h2><span class="dots-menu">•••</span>
-              </div>
-              <div class="d-flex justify-content-center my-3">
-                <svg class="attendance-ring" viewBox="0 0 170 170" fill="none" stroke-linecap="round">
-                  <circle cx="85" cy="85" r="78" class="ring-outer" stroke-width="2" stroke-dasharray="460 31" transform="rotate(-90 85 85)"/>
-                  <circle cx="85" cy="85" r="54" class="ring-inner" stroke-width="2" stroke-dasharray="290 49" transform="rotate(-90 85 85)"/>
-                  <circle cx="85" cy="7" r="5" fill="#2f3b4d" stroke="none"/>
-                  <circle cx="85" cy="31" r="4" fill="#edc47c" stroke="none"/>
-                  <text x="85" y="92" text-anchor="middle" fill="#8a94a6" font-size="22" stroke="none">👥</text>
-                </svg>
-              </div>
-              <div class="d-flex justify-content-around text-center">
-                <div><div class="stat-label">Students</div><div class="stat-students">84%</div></div>
-                <div><div class="stat-label">Teachers</div><div class="stat-teachers">91%</div></div>
-              </div>
-            </section>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right column -->
-      <div class="col-xl-3 d-flex flex-column gap-3">
-        <section class="sc-card card-body">
-          <div class="d-flex justify-content-between align-items-center mb-3">
-            <h2 class="card-title mb-0">Events Calendar</h2><span class="dots-menu">•••</span>
-          </div>
-          <div class="row g-2 mb-3">
-            <div class="col-6"><div class="event-chip"><div class="text-muted"><span class="date-dot-cyan">●</span> 08 Jan, 2023</div><div class="fw-semibold mt-1">School Annual Function</div></div></div>
-            <div class="col-6"><div class="event-chip"><div class="text-muted"><span class="date-dot-red">●</span> 27 Jan, 2023</div><div class="fw-semibold mt-1">Sport Competition</div></div></div>
-          </div>
-          <div class="calendar">
-            <div class="cal-head d-flex justify-content-between align-items-center mb-2">
-              <button type="button"><i class="bi bi-chevron-left"></i></button>
-              <span>January 2023</span>
-              <button type="button"><i class="bi bi-chevron-right"></i></button>
+        <section class="sc-card card-body mb-3">
+            <div class="d-flex justify-content-between align-items-start flex-wrap gap-3">
+                <div>
+                    <p class="text-muted small mb-1">{{ $isPreview ? 'School overview' : 'Welcome to your school workspace' }}</p>
+                    <h2 class="card-title mb-1">{{ $school->name }}</h2>
+                    <p class="text-muted mb-0">Administrator: {{ $school->admin_name }} · {{ $school->admin_email }}</p>
+                </div>
+                <span class="badge rounded-pill text-bg-{{ $school->status === 'active' ? 'success' : ($school->status === 'suspended' ? 'danger' : 'secondary') }} px-3 py-2">
+                    {{ ucfirst($school->status) }}
+                </span>
             </div>
-            <div class="grid dow mb-1"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
-            <div class="grid" id="days"></div>
-          </div>
         </section>
 
-        <section class="promo-card">
-          <p class="fw-semibold mb-3" style="max-width:70%">Join the community and find out more…</p>
-          <button class="btn btn-light-card">Explore now</button>
+        <section class="row g-3 mb-3">
+            <div class="col-6 col-xl-3">
+                <div class="sc-card stat-card">
+                    <div class="stat-icon"><i class="bi bi-database ic-cyan"></i></div>
+                    <div><div class="stat-label">Database rows</div><div class="stat-value">{{ number_format($school->db_rows) }}</div></div>
+                </div>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="sc-card stat-card">
+                    <div class="stat-icon"><i class="bi bi-award ic-coral"></i></div>
+                    <div><div class="stat-label">Subscription plan</div><div class="stat-value fs-6">{{ $school->resolvedPlanName() }}</div></div>
+                </div>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="sc-card stat-card">
+                    <div class="stat-icon"><i class="bi bi-wallet2 ic-gold"></i></div>
+                    <div><div class="stat-label">Payment</div><div class="stat-value fs-6">{{ ucfirst($school->payment_status) }}</div></div>
+                </div>
+            </div>
+            <div class="col-6 col-xl-3">
+                <div class="sc-card stat-card">
+                    <div class="stat-icon"><i class="bi bi-calendar-check ic-slate"></i></div>
+                    <div>
+                        <div class="stat-label">Subscription expires</div>
+                        <div class="stat-value fs-6">{{ $school->subscription_expires_at?->format('d M, Y') ?? 'Not set' }}</div>
+                    </div>
+                </div>
+            </div>
         </section>
-      </div>
+
+        <section class="row g-3">
+            <div class="col-xl-7">
+                <div class="sc-card card-body h-100">
+                    <h2 class="card-title mb-3">School details</h2>
+                    <dl class="row mb-0">
+                        <dt class="col-sm-5 text-muted fw-normal">Admin contact</dt>
+                        <dd class="col-sm-7">{{ $school->admin_email }}</dd>
+                        <dt class="col-sm-5 text-muted fw-normal">Phone</dt>
+                        <dd class="col-sm-7">{{ $school->admin_phone ?: 'Not provided' }}</dd>
+                        <dt class="col-sm-5 text-muted fw-normal">Billing period</dt>
+                        <dd class="col-sm-7">{{ ucfirst($school->billing_period) }}</dd>
+                        <dt class="col-sm-5 text-muted fw-normal">Registered</dt>
+                        <dd class="col-sm-7">{{ $school->registered_at?->format('d M, Y') ?? 'Not set' }}</dd>
+                        <dt class="col-sm-5 text-muted fw-normal">Onboarding template</dt>
+                        <dd class="col-sm-7">{{ $school->onboarding_template ?: 'Not selected' }}</dd>
+                    </dl>
+                </div>
+            </div>
+            <div class="col-xl-5">
+                <div class="sc-card card-body h-100">
+                    <h2 class="card-title mb-2">Getting started</h2>
+                    <p class="text-muted small">Your school workspace is ready. Use the navigation to manage school operations.</p>
+                    @if ($isPreview)
+                        <a class="btn btn-outline-primary btn-sm" href="{{ route('super-admin.schools.edit', $school) }}">
+                            <i class="bi bi-pencil-square me-1"></i>Edit school settings
+                        </a>
+                    @else
+                        <div class="d-flex flex-wrap gap-2">
+                            <a class="btn btn-outline-primary btn-sm" href="{{ route('school-manager.students') }}"><i class="bi bi-mortarboard me-1"></i>Students</a>
+                            <a class="btn btn-outline-primary btn-sm" href="{{ route('school-manager.teachers') }}"><i class="bi bi-easel me-1"></i>Teachers</a>
+                            <a class="btn btn-outline-primary btn-sm" href="{{ route('school-manager.attendance') }}"><i class="bi bi-person-check me-1"></i>Attendance</a>
+                        </div>
+                    @endif
+                </div>
+            </div>
+        </section>
     </div>
 @endsection
-
-@push('scripts')
-<script>
-  // Chart data (in K)
-  const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  const earn   = [33,26,18,26,5,22,41,19,33,26,18,22];
-  const exp    = [18,20,7,22,16,14,22,28,16,22,12,28];
-  const px = v => (v / 40 * 200) + "px";
-  document.getElementById("bars").innerHTML = months.map((m, i) => `
-    <div class="bar-group">
-      <div class="bar-pair"><span class="bar-earnings" style="height:${px(earn[i])}"></span><span class="bar-expense" style="height:${px(exp[i])}"></span></div>
-      <div class="bar-label">${m}</div>
-    </div>`).join("");
-
-  // Calendar: January 2023 starts on a Sunday
-  const days = document.getElementById("days");
-  for (let d = 1; d <= 31; d++) {
-    const cls = d === 8 ? "today" : d === 19 ? "selected" : d === 27 ? "event" : "";
-    days.insertAdjacentHTML("beforeend", `<span class="day ${cls}">${d}</span>`);
-  }
-</script>
-@endpush

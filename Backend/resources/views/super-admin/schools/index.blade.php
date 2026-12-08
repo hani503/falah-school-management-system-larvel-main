@@ -131,7 +131,7 @@
                                         </li>
                                         <li><hr class="dropdown-divider"></li>
                                         <li>
-                                            <a class="dropdown-item" href="{{ route('school-manager.dashboard') }}">
+                                            <a class="dropdown-item" href="{{ route('super-admin.schools.dashboard', $school) }}">
                                                 <i class="bi bi-box-arrow-in-right"></i>Login to Dashboard
                                             </a>
                                         </li>

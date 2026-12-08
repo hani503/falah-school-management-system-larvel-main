@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\SchoolController;
 use App\Http\Controllers\Admin\SubscriptionPlanController;
 use App\Http\Controllers\Admin\TeamMemberController;
+use App\Http\Controllers\SchoolAdminController;
 use Illuminate\Support\Facades\Route;
 
 // use App\Http\Controllers\StudentController;
@@ -23,10 +24,20 @@ Route::get('/', function () {
 |--------------------------------------------------------------------------
 */
 
-Route::prefix('school-manager')->name('school-manager.')->group(function () {
-    Route::get('/', function () {
-        return view('school-manager.dashboard');
-    })->name('dashboard');
+Route::get('/school-admin/login', [SchoolAdminController::class, 'showLoginForm'])->name('school-admin.login');
+Route::post('/school-admin/login', [SchoolAdminController::class, 'login'])
+    ->middleware('throttle:6,1')
+    ->name('school-admin.login.submit');
+Route::get('/school-admin/forgot-password', [SchoolAdminController::class, 'showForgotPasswordForm'])
+    ->name('school-admin.password.request');
+Route::post('/school-admin/forgot-password', [SchoolAdminController::class, 'sendPasswordResetLink'])
+    ->name('school-admin.password.email');
+Route::get('/reset-password/{token}', [SchoolAdminController::class, 'showResetPasswordForm'])
+    ->name('password.reset');
+Route::post('/reset-password', [SchoolAdminController::class, 'resetPassword'])->name('password.update');
+
+Route::middleware(['auth', 'school-admin'])->prefix('school-manager')->name('school-manager.')->group(function () {
+    Route::get('/', [SchoolAdminController::class, 'dashboard'])->name('dashboard');
 
     Route::get('/student', function () {
         return view('school-manager.students.index');
@@ -58,11 +69,11 @@ Route::prefix('school-manager')->name('school-manager.')->group(function () {
     Route::get('/settings', function () {
         return view('school-manager.settings.index');
     })->name('settings');
-
-    Route::get('/logout', function () {
-        return redirect()->route('home');
-    })->name('logout');
 });
+
+Route::post('/school-manager/logout', [SchoolAdminController::class, 'logout'])
+    ->middleware('auth')
+    ->name('school-manager.logout');
 
 /*
 |--------------------------------------------------------------------------
@@ -134,6 +145,8 @@ Route::prefix('super-admin')->name('super-admin.')->group(function () {
         ->name('schools.analytics');
     Route::get('/schools/{school}/backups', [SchoolController::class, 'backups'])
         ->name('schools.backups');
+    Route::get('/schools/{school}/dashboard', [SchoolController::class, 'dashboard'])
+        ->name('schools.dashboard');
 
         Route::get('/schools/{school}/explorer', function (string $school) {
             return view('super-admin.schools.explorer');
