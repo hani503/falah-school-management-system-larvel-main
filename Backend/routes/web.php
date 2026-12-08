@@ -90,6 +90,25 @@ Route::prefix('school-staff')->name('school-staff.')->group(function () {
 |--------------------------------------------------------------------------
 */
 
+Route::get('/super-admin/login', function () {
+    return view('super-admin.auth.login');
+})->name('super-admin.login');
+
+Route::post('/super-admin/login', function (\Illuminate\Http\Request $request) {
+    $credentials = $request->validate([
+        'email' => ['required', 'email'],
+        'password' => ['required'],
+    ]);
+
+    if (\Illuminate\Support\Facades\Auth::attempt($credentials, $request->boolean('remember'))) {
+        $request->session()->regenerate();
+        return redirect()->intended(route('super-admin.dashboard'));
+    }
+
+    return back()->withErrors(['email' => 'Wrong email or password. Check both and try again.'])->onlyInput('email');
+})->name('super-admin.login.submit');
+
+
 Route::prefix('super-admin')->name('super-admin.')->group(function () {
     Route::get('/', function () {
         return view('super-admin.dashboard');
