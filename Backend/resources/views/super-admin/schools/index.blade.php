@@ -13,6 +13,8 @@
                 <a href="{{ route('super-admin.schools.create') }}" class="btn btn-accent btn-sm">
                     <i class="bi bi-plus-circle-fill me-1"></i>Add New School
                 </a>
+                <h1>test</h1>
+                <!-- hello -->
             </div>
 
             @if (session('status'))
