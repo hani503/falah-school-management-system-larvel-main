@@ -159,9 +159,24 @@ class SchoolController extends Controller
             'subscription_expires_at' => $expiresAt->toDateString(),
         ]);
 
+        $setupLinkStatus = null;
+        if ($adminUser->wasRecentlyCreated) {
+            $setupLinkStatus = Password::sendResetLink(['email' => $adminUser->email]);
+        }
+
+        if ($setupLinkStatus !== null && $setupLinkStatus !== Password::RESET_LINK_SENT) {
+            return redirect()
+                ->route('super-admin.schools')
+                ->with('error', "School \"{$school->name}\" was created, but its admin setup link could not be sent: ".__($setupLinkStatus));
+        }
+
+        $statusMessage = $setupLinkStatus === null
+            ? "School \"{$school->name}\" created and linked to existing admin account {$school->admin_email}."
+            : "School \"{$school->name}\" created. Admin password setup link sent to {$school->admin_email}.";
+
         return redirect()
             ->route('super-admin.schools')
-            ->with('status', "School \"{$school->name}\" created. Login details sent to {$school->admin_email}.");
+            ->with('status', $statusMessage);
     }
 
     public function edit(School $school): View
@@ -238,7 +253,12 @@ class SchoolController extends Controller
         }
 
         if (Route::has('password.reset')) {
-            Password::broker()->sendResetLink(['email' => $user->email]);
+            $status = Password::broker()->sendResetLink(['email' => $user->email]);
+            if ($status !== Password::RESET_LINK_SENT) {
+                return redirect()
+                    ->route('super-admin.schools')
+                    ->with('error', 'Could not send a security reset link: '.__($status));
+            }
         } else {
             Password::broker()->createToken($user);
         }
@@ -261,6 +281,16 @@ class SchoolController extends Controller
     {
         return view('super-admin.schools.backups', [
             'school' => $school,
+        ]);
+    }
+
+    public function dashboard(School $school): View
+    {
+        $school->load('plan');
+
+        return view('school-manager.dashboard', [
+            'school' => $school,
+            'isPreview' => true,
         ]);
     }
 

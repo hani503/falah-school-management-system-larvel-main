@@ -24,7 +24,7 @@
         <a href="#features">Features</a>
         <a href="#pricing">Pricing</a>
         <a href="#faq">About Us</a>
-        <a href="{{ route('school-manager.dashboard') }}">Login</a>
+        <a href="{{ route('school-admin.login') }}">Login</a>
       </nav>
       <a class="brand-logo" href="#top"><img src="{{ asset('assets/img/logo.svg') }}" alt="" data-ph="logo" onerror="this.replaceWith(Object.assign(document.createElement('span'),{innerHTML:'<i class=\'bi bi-mortarboard-fill\' style=\'color:var(--sc-cyan)\'></i> SCHOOL'}))"><span class="brand-name">Falah School Management System</span></a>
     </div>

@@ -8,6 +8,8 @@ use App\Models\User;
 use Database\Seeders\SchoolSeeder;
 use Database\Seeders\SubscriptionPlanSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Auth\Notifications\ResetPassword;
+use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
 
 class SchoolTest extends TestCase
@@ -47,7 +49,8 @@ class SchoolTest extends TestCase
             ->assertSee(route('super-admin.schools.create'))
             ->assertSee(route('super-admin.schools.edit', $activeSchool))
             ->assertSee(route('super-admin.schools.analytics', $activeSchool))
-            ->assertSee(route('super-admin.schools.backups', $activeSchool));
+            ->assertSee(route('super-admin.schools.backups', $activeSchool))
+            ->assertSee(route('super-admin.schools.dashboard', $activeSchool));
 
         $this->get(route('super-admin.schools', ['tab' => 'active']))
             ->assertOk()
@@ -81,6 +84,8 @@ class SchoolTest extends TestCase
 
     public function test_can_create_school_and_provision_admin_user_with_plan_expiry(): void
     {
+        Notification::fake();
+
         $plan = SubscriptionPlan::factory()->create([
             'name' => 'Growth Plan',
             'is_trial' => false,
@@ -100,7 +105,7 @@ class SchoolTest extends TestCase
             'amount_received' => '10000.00',
             'payment_method' => 'Bank transfer',
         ])->assertRedirect(route('super-admin.schools'))
-            ->assertSessionHas('status', 'School "Crescent Public School" created. Login details sent to amina@crescent.edu.');
+            ->assertSessionHas('status', 'School "Crescent Public School" created. Admin password setup link sent to amina@crescent.edu.');
 
         $school = School::query()->where('name', 'Crescent Public School')->firstOrFail();
         $this->assertSame($plan->id, $school->subscription_plan_id);
@@ -114,6 +119,52 @@ class SchoolTest extends TestCase
         $adminUser = User::query()->where('email', 'amina@crescent.edu')->first();
         $this->assertNotNull($adminUser);
         $this->assertSame($adminUser->id, $school->admin_user_id);
+        Notification::assertSentTo($adminUser, ResetPassword::class);
+    }
+
+    public function test_school_admin_can_sign_in_to_own_dashboard_but_other_users_cannot_access_it(): void
+    {
+        $admin = User::factory()->create([
+            'email' => 'admin@crescent.edu',
+            'password' => 'password',
+        ]);
+        $school = School::factory()->create([
+            'name' => 'Crescent Public School',
+            'admin_name' => 'Amina Khan',
+            'admin_email' => $admin->email,
+            'admin_user_id' => $admin->id,
+        ]);
+
+        $this->get(route('school-manager.dashboard'))
+            ->assertRedirect(route('school-admin.login'));
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('school-manager.dashboard'))
+            ->assertForbidden();
+
+        $this->post(route('school-admin.login.submit'), [
+            'email' => $admin->email,
+            'password' => 'password',
+        ])->assertRedirect(route('school-manager.dashboard'));
+
+        $this->get(route('school-manager.dashboard'))
+            ->assertOk()
+            ->assertSee($school->name)
+            ->assertSee($school->admin_email);
+    }
+
+    public function test_super_admin_can_open_a_school_specific_dashboard_preview(): void
+    {
+        $school = School::factory()->create([
+            'name' => 'Crescent Public School',
+            'admin_email' => 'admin@crescent.edu',
+        ]);
+
+        $this->get(route('super-admin.schools.dashboard', $school))
+            ->assertOk()
+            ->assertSee('Super-admin preview')
+            ->assertSee($school->name)
+            ->assertSee(route('super-admin.schools.edit', $school));
     }
 
     public function test_validation_rejects_missing_plan_or_partial_payment_amount(): void
@@ -129,6 +180,8 @@ class SchoolTest extends TestCase
 
     public function test_can_edit_update_security_reset_view_analytics_backups_and_terminate_school(): void
     {
+        Notification::fake();
+
         $oldPlan = SubscriptionPlan::factory()->create(['name' => 'Starter']);
         $newPlan = SubscriptionPlan::factory()->create(['name' => 'Enterprise']);
 

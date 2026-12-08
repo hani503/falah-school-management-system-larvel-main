@@ -31,8 +31,11 @@
         <a class="nav-link {{ request()->routeIs('school-manager.settings') ? 'active' : '' }}" href="{{ route('school-manager.settings') }}">
             <i class="bi bi-gear"></i>Settings
         </a>
-        <a class="nav-link" href="{{ route('school-manager.logout') }}">
-            <i class="bi bi-box-arrow-left"></i>Logout
-        </a>
+        <form method="POST" action="{{ route('school-manager.logout') }}">
+            @csrf
+            <button class="nav-link w-100 text-start border-0 bg-transparent" type="submit">
+                <i class="bi bi-box-arrow-left"></i>Logout
+            </button>
+        </form>
     </nav>
 </aside>
