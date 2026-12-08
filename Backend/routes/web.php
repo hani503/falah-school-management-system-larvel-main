@@ -101,6 +101,10 @@ Route::prefix('super-admin')->name('super-admin.')->group(function () {
         return view('super-admin.schools.index');
     })->name('schools');
 
+    Route::get('/schools/create', function () {
+        return view('super-admin.schools.create');
+    })->name('schools.create');
+
     Route::resource('plans', SubscriptionPlanController::class)
         ->except(['show'])
         ->names([
@@ -119,6 +123,10 @@ Route::prefix('super-admin')->name('super-admin.')->group(function () {
     Route::get('/team', function () {
         return view('super-admin.team.index');
     })->name('team');
+
+    Route::get('/team/create', function () {
+        return view('super-admin.team.create');
+    })->name('team.create');
 
     Route::get('/billing', function () {
         return view('super-admin.billing.index');
