@@ -210,25 +210,62 @@
 <script>
 document.querySelectorAll('[data-bs-toggle="tooltip"]').forEach((el) => new bootstrap.Tooltip(el));
 
-let termId = null;
-const termModal = document.getElementById('termModal');
-const termInput = document.getElementById('termInput');
-const termOk = document.getElementById('termOk');
+let tab = "all", page = 1, termId = null;
+const PER = 10, today = new Date();
+const fmt = d => { const x = new Date(d); return x.toLocaleDateString("en-GB", {day:"2-digit", month:"short"}) + ", " + x.getFullYear(); };
+const statusPill = {active:'<span class="pill pill-solid-cyan">Active</span>', inactive:'<span class="pill pill-grey">Inactive</span>', suspended:'<span class="pill pill-solid-red">Suspended</span>', expiring:'<span class="pill pill-solid-gold">Expiring</span>'};
+const tabDefs = [["all","All"],["active","Active"],["inactive","Inactive"],["suspended","Suspended"],["expiring","Expiring"]];
+const editUrl = @json(route('super-admin.schools.create'));
+const schoolBase = @json(url('/super-admin/schools'));
 
-termModal?.addEventListener('show.bs.modal', (event) => {
-    const trigger = event.relatedTarget;
-    if (!trigger) return;
-    termId = String(trigger.dataset.schoolId || '');
-    document.getElementById('termForm').action = trigger.dataset.deleteUrl || '#';
-    const name = trigger.dataset.schoolName || '';
-    const termText = document.getElementById('termText');
-    termText.textContent = '';
-    termText.append('This permanently removes ');
-    const strong = document.createElement('b');
-    strong.textContent = name;
-    termText.append(strong, ' and its database. This cannot be undone.');
-    termInput.value = '';
-    termOk.disabled = true;
+[...new Set(schools.map(s => s.plan))].sort().forEach(p => $("#fPlan").insertAdjacentHTML("beforeend", `<option>${p}</option>`));
+
+function render() {
+    $("#total").textContent = totals.all + " total";
+    $("#tabs").innerHTML = tabDefs.map(t => `<button data-t="${t[0]}" class="${tab===t[0]?"active":""}">${t[1]}<small>${totals[t[0]]}</small></button>`).join("");
+    const q = $("#q").value.trim().toLowerCase(), plan = $("#fPlan").value, reg = $("#fReg").value, by = $("#sort").value;
+    let list = schools.filter(s => (tab === "all" || s.status === tab) && (s.name + " " + s.email).toLowerCase().includes(q) && (!plan || s.plan === plan)
+        && (!reg || (reg === "year" ? new Date(s.reg).getFullYear() === today.getFullYear() : (today - new Date(s.reg)) / 864e5 <= +reg)));
+    if (by) list.sort((a,b) => by==="az" ? a.name.localeCompare(b.name) : by==="rows" ? b.rows - a.rows : by==="new" ? new Date(b.reg) - new Date(a.reg) : new Date(a.reg) - new Date(b.reg));
+    const pages = Math.max(1, Math.ceil(list.length / PER)); page = Math.min(page, pages);
+    const slice = list.slice((page-1)*PER, page*PER);
+    $("#empty").classList.toggle("d-none", list.length > 0);
+    $("#range").textContent = list.length ? `Showing ${(page-1)*PER+1}–${(page-1)*PER+slice.length} of ${list.length}` : "";
+    $("#pager").innerHTML = pages < 2 ? "" : Array.from({length: pages}, (_, i) => `<li class="page-item ${i+1===page?"active":""}"><a class="page-link" href="#" data-p="${i+1}">${i+1}</a></li>`).join("");
+    $("#rows").innerHTML = slice.map(s => `<tr>
+        <td class="pid">#${s.id}</td>
+        <td class="school-cell"><b>${s.name}</b><small><i class="bi bi-envelope"></i>${s.email}</small></td>
+        <td><span class="pill pill-cyan">${s.plan}</span></td><td>${statusPill[s.status]}</td>
+        <td class="rows">${s.rows.toLocaleString("en-US")}</td><td class="text-muted">${fmt(s.reg)}</td><td class="text-muted">${fmt(s.sub)}</td>
+        <td class="text-end"><div class="dropdown"><button class="btn-manage dropdown-toggle" data-bs-toggle="dropdown">Manage</button>
+            <ul class="dropdown-menu dropdown-menu-end plan-menu">
+                <li><a class="dropdown-item" href="${schoolBase}/${s.id}/analytics?name=${encodeURIComponent(s.name)}"><i class="bi bi-graph-up-arrow"></i>Analytics</a></li>
+                <li><a class="dropdown-item" href="${schoolBase}/${s.id}/backups?name=${encodeURIComponent(s.name)}"><i class="bi bi-database-fill"></i>Backups</a></li>
+                <li><a class="dropdown-item" href="${schoolBase}/${s.id}/explorer?name=${encodeURIComponent(s.name)}"><i class="bi bi-table"></i>Data Explorer</a></li>
+                <li><a class="dropdown-item" href="#"><i class="bi bi-file-earmark-text-fill"></i>Billing</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="#" data-login="${s.id}"><i class="bi bi-box-arrow-in-right"></i>Login to Dashboard</a></li>
+                <li><a class="dropdown-item" href="${editUrl}?edit=${s.id}"><i class="bi bi-pencil-square"></i>Edit Settings</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item warn" href="#" data-reset="${s.id}"><i class="bi bi-key-fill"></i>Security Reset</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item danger" href="#" data-term="${s.id}"><i class="bi bi-trash3-fill"></i>Terminate Account</a></li>
+            </ul></div></td></tr>`).join("");
+}
+const toast = m => { $("#toastMsg").textContent = m; bootstrap.Toast.getOrCreateInstance($("#toast")).show(); };
+const find = id => schools.find(s => s.id === +id);
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { tab = b.dataset.t; page = 1; render(); } });
+$("#pager").addEventListener("click", e => { const a = e.target.closest("[data-p]"); if (a) { e.preventDefault(); page = +a.dataset.p; render(); } });
+["q","fPlan","fReg","sort"].forEach(id => $("#" + id).addEventListener(id === "q" ? "input" : "change", () => { page = 1; render(); }));
+$("#go").addEventListener("click", () => { page = 1; render(); });
+
+$("#rows").addEventListener("click", e => {
+    const a = e.target.closest("[data-login],[data-reset],[data-term]"); if (!a) return; e.preventDefault();
+    if (a.dataset.login) toast(`Opening ${find(a.dataset.login).name} dashboard…`);
+    if (a.dataset.reset) toast(`Security reset email sent to ${find(a.dataset.reset).email}`);
+    if (a.dataset.term) { const s = find(a.dataset.term); termId = s.id;
+        $("#termText").innerHTML = `This permanently removes <b>${s.name}</b> and its database. This cannot be undone.`;
+        $("#termInput").value = ""; $("#termOk").disabled = true; bootstrap.Modal.getOrCreateInstance($("#termModal")).show(); }
 });
 
 termInput?.addEventListener('input', (event) => {
