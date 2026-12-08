@@ -106,6 +106,14 @@ Route::prefix('super-admin')->name('super-admin.')->group(function () {
         return view('super-admin.schools.create');
     })->name('schools.create');
 
+    Route::get('/schools/{school}/analytics', function (string $school) {
+        return view('super-admin.schools.analytics');
+    })->name('schools.analytics');
+
+    Route::get('/schools/{school}/backups', function (string $school) {
+        return view('super-admin.schools.backups');
+    })->name('schools.backups');
+
     Route::resource('plans', SubscriptionPlanController::class)
         ->except(['show'])
         ->names([

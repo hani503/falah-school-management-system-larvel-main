@@ -74,6 +74,7 @@ const fmt = d => { const x = new Date(d); return x.toLocaleDateString("en-GB", {
 const statusPill = {active:'<span class="pill pill-solid-cyan">Active</span>', inactive:'<span class="pill pill-grey">Inactive</span>', suspended:'<span class="pill pill-solid-red">Suspended</span>', expiring:'<span class="pill pill-solid-gold">Expiring</span>'};
 const tabDefs = [["all","All"],["active","Active"],["inactive","Inactive"],["suspended","Suspended"],["expiring","Expiring"]];
 const editUrl = @json(route('super-admin.schools.create'));
+const schoolBase = @json(url('/super-admin/schools'));
 
 [...new Set(schools.map(s => s.plan))].sort().forEach(p => $("#fPlan").insertAdjacentHTML("beforeend", `<option>${p}</option>`));
 
@@ -96,8 +97,8 @@ function render() {
         <td class="rows">${s.rows.toLocaleString("en-US")}</td><td class="text-muted">${fmt(s.reg)}</td><td class="text-muted">${fmt(s.sub)}</td>
         <td class="text-end"><div class="dropdown"><button class="btn-manage dropdown-toggle" data-bs-toggle="dropdown">Manage</button>
             <ul class="dropdown-menu dropdown-menu-end plan-menu">
-                <li><a class="dropdown-item" href="#"><i class="bi bi-graph-up-arrow"></i>Analytics</a></li>
-                <li><a class="dropdown-item" href="#"><i class="bi bi-database-fill"></i>Backups</a></li>
+                <li><a class="dropdown-item" href="${schoolBase}/${s.id}/analytics?name=${encodeURIComponent(s.name)}"><i class="bi bi-graph-up-arrow"></i>Analytics</a></li>
+                <li><a class="dropdown-item" href="${schoolBase}/${s.id}/backups?name=${encodeURIComponent(s.name)}"><i class="bi bi-database-fill"></i>Backups</a></li>
                 <li><a class="dropdown-item" href="#"><i class="bi bi-table"></i>Data Explorer</a></li>
                 <li><a class="dropdown-item" href="#"><i class="bi bi-file-earmark-text-fill"></i>Billing</a></li>
                 <li><hr class="dropdown-divider"></li>
