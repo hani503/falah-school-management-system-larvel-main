@@ -18,7 +18,17 @@
         ['type' => 'link', 'route' => 'super-admin.health', 'label' => 'Server & Health', 'icon' => 'hdd-stack', 'chev' => true],
 
         ['type' => 'label', 'label' => 'WEBSITE'],
-        ['type' => 'link', 'route' => 'super-admin.landing', 'label' => 'Landing Page', 'icon' => 'megaphone-fill', 'chev' => true],
+        [
+            'type' => 'group',
+            'route' => 'super-admin.landing',
+            'label' => 'Landing Page',
+            'icon' => 'megaphone-fill',
+            'children' => [
+                ['route' => 'super-admin.landing', 'label' => 'Templates', 'icon' => 'palette'],
+                ['route' => 'super-admin.landing.builder', 'label' => 'Website Builder', 'icon' => 'brush'],
+                ['route' => 'super-admin.landing.preview', 'label' => 'Preview Site', 'icon' => 'window'],
+            ],
+        ],
 
         ['type' => 'label', 'label' => 'AI & CONTENT'],
         ['type' => 'link', 'route' => 'super-admin.blog', 'label' => 'Blog', 'icon' => 'rss', 'chev' => true],
@@ -39,6 +49,31 @@
         @foreach ($menu as $item)
             @if ($item['type'] === 'label')
                 <div class="nav-label">{{ $item['label'] }}</div>
+            @elseif ($item['type'] === 'group')
+                @php
+                    $groupActive = request()->routeIs($item['route'] . '*');
+                @endphp
+                <button type="button"
+                        class="nav-link nav-group-toggle {{ $groupActive ? 'active open' : '' }}"
+                        data-group-toggle
+                        data-search="{{ strtolower($item['label']) }}">
+                    <i class="bi bi-{{ $item['icon'] }}"></i>{{ $item['label'] }}
+                    <i class="bi bi-chevron-{{ $groupActive ? 'down' : 'left' }} chev"></i>
+                </button>
+                <div class="nav-group {{ $groupActive ? 'open' : '' }}">
+                    @foreach ($item['children'] as $child)
+                        @php
+                            $childActive = $child['route'] === 'super-admin.landing'
+                                ? request()->routeIs('super-admin.landing')
+                                : request()->routeIs($child['route']);
+                        @endphp
+                        <a href="{{ route($child['route']) }}"
+                           class="nav-link sub {{ $childActive ? 'active' : '' }}"
+                           data-search="{{ strtolower($child['label']) }}">
+                            <i class="bi bi-{{ $child['icon'] }}"></i>{{ $child['label'] }}
+                        </a>
+                    @endforeach
+                </div>
             @else
                 <a href="{{ route($item['route']) }}"
                    class="nav-link {{ request()->routeIs($item['route']) || request()->routeIs($item['route'] . '.*') ? 'active' : '' }}"

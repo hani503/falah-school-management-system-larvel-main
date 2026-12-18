@@ -5,8 +5,11 @@ use App\Http\Controllers\Admin\SubscriptionPlanController;
 use App\Http\Controllers\Admin\TeamMemberController;
 use App\Http\Controllers\PublicSchoolController;
 use App\Http\Controllers\SchoolAdminController;
+use App\Http\Controllers\SuperAdmin\SchoolWebsiteController;
 use App\Http\Controllers\SuperAdminAuthController;
 use App\Http\Controllers\UserProfileController;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
 // use App\Http\Controllers\StudentController;
@@ -115,20 +118,20 @@ Route::get('/super-admin/login', function () {
     return view('super-admin.auth.login');
 })->name('super-admin.login');
 
-Route::post('/super-admin/login', function (\Illuminate\Http\Request $request) {
+Route::post('/super-admin/login', function (Request $request) {
     $credentials = $request->validate([
         'email' => ['required', 'email'],
         'password' => ['required'],
     ]);
 
-    if (\Illuminate\Support\Facades\Auth::attempt($credentials, $request->boolean('remember'))) {
+    if (Auth::attempt($credentials, $request->boolean('remember'))) {
         $request->session()->regenerate();
+
         return redirect()->intended(route('super-admin.dashboard'));
     }
 
     return back()->withErrors(['email' => 'Wrong email or password. Check both and try again.'])->onlyInput('email');
 })->name('super-admin.login.submit');
-
 
 Route::get('/super-admin/login', [SuperAdminAuthController::class, 'showLoginForm'])->name('super-admin.login');
 Route::post('/super-admin/login', [SuperAdminAuthController::class, 'login'])
@@ -166,17 +169,17 @@ Route::middleware(['auth', 'super-admin'])->prefix('super-admin')->name('super-a
     Route::get('/schools/{school}/dashboard', [SchoolController::class, 'dashboard'])
         ->name('schools.dashboard');
 
-        Route::get('/schools/{school}/explorer', function (string $school) {
-            return view('super-admin.schools.explorer');
-        })->name('schools.explorer');
+    Route::get('/schools/{school}/explorer', function (string $school) {
+        return view('super-admin.schools.explorer');
+    })->name('schools.explorer');
 
-        Route::get('/schools/{school}/billing', function (string $school) {
-            return view('super-admin.schools.billing');
-        })->name('schools.billing');
+    Route::get('/schools/{school}/billing', function (string $school) {
+        return view('super-admin.schools.billing');
+    })->name('schools.billing');
 
-        Route::get('/schools/{school}/billing/invoice/create', function (string $school) {
-            return view('super-admin.schools.invoice-create');
-        })->name('schools.billing.invoice.create');
+    Route::get('/schools/{school}/billing/invoice/create', function (string $school) {
+        return view('super-admin.schools.invoice-create');
+    })->name('schools.billing.invoice.create');
 
     Route::resource('plans', SubscriptionPlanController::class)
         ->except(['show'])
@@ -242,9 +245,11 @@ Route::middleware(['auth', 'super-admin'])->prefix('super-admin')->name('super-a
         return view('super-admin.server-health.index');
     })->name('health');
 
-    Route::get('/landing-page', function () {
-        return view('super-admin.landing-page.index');
-    })->name('landing');
+    Route::get('/landing-page', [SchoolWebsiteController::class, 'templates'])->name('landing');
+    Route::get('/landing-page/builder', [SchoolWebsiteController::class, 'builder'])->name('landing.builder');
+    Route::get('/landing-page/preview', [SchoolWebsiteController::class, 'preview'])->name('landing.preview');
+    Route::get('/landing-page/schools/{school}/config', [SchoolWebsiteController::class, 'config'])->name('landing.config');
+    Route::post('/landing-page/schools/{school}/save', [SchoolWebsiteController::class, 'save'])->name('landing.save');
 
     Route::get('/blog', function () {
         return view('super-admin.blog.index');

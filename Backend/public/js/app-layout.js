@@ -62,3 +62,16 @@
         });
     }
 })();
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('[data-group-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const group = btn.nextElementSibling;
+      const open = group && group.classList.toggle('open');
+      btn.classList.toggle('open', !!open);
+      const chev = btn.querySelector('.chev');
+      if (chev) chev.className = `bi bi-chevron-${open ? 'down' : 'left'} chev`;
+    });
+  });
+});

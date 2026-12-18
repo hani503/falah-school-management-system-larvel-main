@@ -63,6 +63,7 @@ class School extends Model
         'amount_received',
         'payment_method',
         'custom_domain',
+        'website_config',
         'db_rows',
         'registered_at',
         'subscription_expires_at',
@@ -78,6 +79,7 @@ class School extends Model
             'db_rows' => 'integer',
             'registered_at' => 'date',
             'subscription_expires_at' => 'date',
+            'website_config' => 'array',
         ];
     }
 
