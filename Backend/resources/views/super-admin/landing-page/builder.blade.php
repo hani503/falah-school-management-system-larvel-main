@@ -71,7 +71,7 @@
                     @endforeach
                 </select>
             </form>
-            <a href="{{ route('super-admin.landing.templates') }}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i>Templates</a>
+            <a href="{{ route('super-admin.landing') }}" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i>Templates</a>
             <a href="#" id="openSite" target="_blank" class="btn btn-outline-secondary btn-sm"><i class="bi bi-box-arrow-up-right me-1"></i>Open preview</a>
             <button class="btn btn-primary btn-sm" id="saveBtn" type="button" {{ $school ? '' : 'disabled' }}><i class="bi bi-floppy-fill me-1"></i>Save</button>
             <button class="btn btn-accent btn-sm" id="pubBtn" type="button" {{ $school ? '' : 'disabled' }}><i class="bi bi-rocket-takeoff-fill me-1"></i>Publish</button>

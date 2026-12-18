@@ -17,14 +17,11 @@
 <div id="foot"></div>
 
 <script src="{{ asset('js/site-sections.js') }}"></script>
+<script id="school-data" type="application/json">
+    {!! json_encode($school) !!}
+</script>
 <script>
-    const school = @json([
-        'id' => $school->id,
-        'name' => $school->name,
-        'phone' => $school->admin_phone,
-        'email' => $school->admin_email,
-        'config' => $school->website_config,
-    ]);
+    const school = JSON.parse(document.getElementById('school-data').textContent);
 
     let cfg = school.config;
     if (!cfg) {
