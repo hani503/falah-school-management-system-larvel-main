@@ -49,4 +49,19 @@
             @endif
         @endforeach
     </div>
+
+    <nav class="nav flex-column nav-bottom">
+        @if (auth()->check() && in_array(auth()->user()->team_role, \App\Models\User::TEAM_ROLES, true))
+            <form method="POST" action="{{ route('super-admin.logout') }}">
+                @csrf
+                <button class="nav-link w-100 text-start border-0 bg-transparent" type="submit">
+                    <i class="bi bi-box-arrow-left"></i>Logout
+                </button>
+            </form>
+        @else
+            <a class="nav-link" href="{{ route('super-admin.login') }}">
+                <i class="bi bi-box-arrow-in-right"></i>Super Admin Login
+            </a>
+        @endif
+    </nav>
 </aside>

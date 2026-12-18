@@ -4,6 +4,8 @@ use App\Http\Controllers\Admin\SchoolController;
 use App\Http\Controllers\Admin\SubscriptionPlanController;
 use App\Http\Controllers\Admin\TeamMemberController;
 use App\Http\Controllers\SchoolAdminController;
+use App\Http\Controllers\SuperAdminAuthController;
+use App\Http\Controllers\UserProfileController;
 use Illuminate\Support\Facades\Route;
 
 // use App\Http\Controllers\StudentController;
@@ -69,6 +71,10 @@ Route::middleware(['auth', 'school-admin'])->prefix('school-manager')->name('sch
     Route::get('/settings', function () {
         return view('school-manager.settings.index');
     })->name('settings');
+
+    Route::get('/profile', [UserProfileController::class, 'edit'])->name('profile');
+    Route::put('/profile', [UserProfileController::class, 'update'])->name('profile.update');
+    Route::put('/profile/password', [UserProfileController::class, 'updatePassword'])->name('profile.password');
 });
 
 Route::post('/school-manager/logout', [SchoolAdminController::class, 'logout'])
@@ -101,14 +107,22 @@ Route::prefix('school-staff')->name('school-staff.')->group(function () {
 |--------------------------------------------------------------------------
 */
 
-Route::prefix('super-admin')->name('super-admin.')->group(function () {
+Route::get('/super-admin/login', [SuperAdminAuthController::class, 'showLoginForm'])->name('super-admin.login');
+Route::post('/super-admin/login', [SuperAdminAuthController::class, 'login'])
+    ->middleware('throttle:6,1')
+    ->name('super-admin.login.submit');
+Route::post('/super-admin/logout', [SuperAdminAuthController::class, 'logout'])
+    ->middleware(['auth', 'super-admin'])
+    ->name('super-admin.logout');
+
+Route::middleware(['auth', 'super-admin'])->prefix('super-admin')->name('super-admin.')->group(function () {
     Route::get('/', function () {
         return view('super-admin.dashboard');
     })->name('dashboard');
 
-    Route::get('/profile', function () {
-        return view('super-admin.profile');
-    })->name('profile');
+    Route::get('/profile', [UserProfileController::class, 'edit'])->name('profile');
+    Route::put('/profile', [UserProfileController::class, 'update'])->name('profile.update');
+    Route::put('/profile/password', [UserProfileController::class, 'updatePassword'])->name('profile.password');
 
     Route::resource('schools', SchoolController::class)
         ->except(['show'])

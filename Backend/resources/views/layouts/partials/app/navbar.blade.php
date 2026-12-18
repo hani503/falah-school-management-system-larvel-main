@@ -14,6 +14,10 @@
             <i class="bi bi-bell fs-5 text-muted"></i>
             <span class="badge badge-notify rounded-pill position-absolute top-0 start-100 translate-middle">4</span>
         </span>
-        <span class="avatar-initial" style="width:36px;height:36px;">AD</span>
+        <a class="avatar-initial text-decoration-none" style="width:36px;height:36px;"
+           href="{{ route('school-manager.profile') }}"
+           aria-label="Profile for {{ auth()->user()->name }}">
+            {{ mb_strtoupper(mb_substr(auth()->user()->name, 0, 2)) }}
+        </a>
     </div>
 </header>

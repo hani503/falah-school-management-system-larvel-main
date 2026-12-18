@@ -28,6 +28,9 @@
     </nav>
 
     <nav class="nav flex-column nav-bottom">
+        <a class="nav-link {{ request()->routeIs('school-manager.profile*') ? 'active' : '' }}" href="{{ route('school-manager.profile') }}">
+            <i class="bi bi-person-circle"></i>My Profile
+        </a>
         <a class="nav-link {{ request()->routeIs('school-manager.settings') ? 'active' : '' }}" href="{{ route('school-manager.settings') }}">
             <i class="bi bi-gear"></i>Settings
         </a>

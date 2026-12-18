@@ -6,6 +6,7 @@ use App\Models\User;
 use Database\Seeders\TeamMemberSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
 
 class TeamMemberTest extends TestCase
@@ -18,6 +19,7 @@ class TeamMemberTest extends TestCase
             'name' => 'Zara Root',
             'email' => 'zara@example.com',
         ]);
+        $this->actingAs($root);
 
         $group = User::factory()->groupAdmin(['Sunrise Public School', 'Kore School'])->create([
             'name' => 'Alpha Group',
@@ -63,6 +65,8 @@ class TeamMemberTest extends TestCase
 
     public function test_can_create_root_and_group_team_members(): void
     {
+        $this->actingAs(User::factory()->rootAdmin()->create());
+
         $this->post(route('super-admin.team.store'), [
             'name' => 'Platform Owner',
             'email' => 'Owner@Example.com',
@@ -93,7 +97,8 @@ class TeamMemberTest extends TestCase
 
     public function test_validation_rejects_weak_password_duplicate_email_or_missing_group_schools(): void
     {
-        User::factory()->rootAdmin()->create(['email' => 'taken@example.com']);
+        $admin = User::factory()->rootAdmin()->create(['email' => 'taken@example.com']);
+        $this->actingAs($admin);
 
         $this->post(route('super-admin.team.store'), [
             'name' => 'Invalid Member',
@@ -106,7 +111,8 @@ class TeamMemberTest extends TestCase
 
     public function test_can_edit_and_update_team_member_with_optional_password(): void
     {
-        User::factory()->rootAdmin()->create();
+        $admin = User::factory()->rootAdmin()->create();
+        $this->actingAs($admin);
         $member = User::factory()->rootAdmin()->create([
             'name' => 'Old Name',
             'email' => 'old@example.com',
@@ -140,7 +146,8 @@ class TeamMemberTest extends TestCase
         $root = User::factory()->rootAdmin()->create(['name' => 'Only Root']);
         $group = User::factory()->groupAdmin()->create(['name' => 'Removable Group']);
 
-        $this->delete(route('super-admin.team.destroy', $root))
+        $this->actingAs($group)
+            ->delete(route('super-admin.team.destroy', $root))
             ->assertRedirect(route('super-admin.team'))
             ->assertSessionHas('error', 'Cannot delete the last Root Superadmin.');
 
@@ -153,7 +160,8 @@ class TeamMemberTest extends TestCase
             ->assertRedirect(route('super-admin.team'))
             ->assertSessionHas('error', 'You cannot delete your own account.');
 
-        $this->delete(route('super-admin.team.destroy', $group))
+        $this->actingAs($root)
+            ->delete(route('super-admin.team.destroy', $group))
             ->assertRedirect(route('super-admin.team'))
             ->assertSessionHas('status', 'Team member Removable Group deleted.');
 
@@ -164,6 +172,8 @@ class TeamMemberTest extends TestCase
     public function test_can_send_password_reset_for_team_member(): void
     {
         $member = User::factory()->rootAdmin()->create(['email' => 'resetme@example.com']);
+        Notification::fake();
+        $this->actingAs($member);
 
         $this->post(route('super-admin.team.password-reset', $member))
             ->assertRedirect(route('super-admin.team'))

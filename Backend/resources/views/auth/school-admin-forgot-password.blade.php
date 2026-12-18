@@ -11,7 +11,8 @@
         <section class="card border-0 shadow-sm">
             <div class="card-body p-4 p-md-5">
                 <h1 class="h3 mb-2">Set or reset password</h1>
-                <p class="text-secondary mb-4">Enter your school admin email and we'll send a secure password link.</p>
+                <p class="text-secondary mb-4">Enter your school admin email if email delivery is enabled.</p>
+                <div class="alert alert-info small">If email delivery is not configured, ask your platform admin to generate a one-time setup link for you.</div>
                 @if (session('status'))
                     <div class="alert alert-success">{{ session('status') }}</div>
                 @endif

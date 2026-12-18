@@ -12,6 +12,13 @@ class SubscriptionPlanTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        $this->actingAs(User::factory()->rootAdmin()->create());
+    }
+
     public function test_super_admin_plans_index_renders_database_plans_and_filters(): void
     {
         $paid = SubscriptionPlan::factory()->create([
@@ -247,6 +254,7 @@ class SubscriptionPlanTest extends TestCase
     {
         SubscriptionPlan::factory()->create(['name' => 'Visible Plan']);
 
+        auth()->logout();
         $this->getJson(route('admin.subscription-plans.index'))
             ->assertUnauthorized();
 

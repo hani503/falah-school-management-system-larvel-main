@@ -24,6 +24,17 @@
                 <div class="alert alert-danger py-2 px-3 mb-3">{{ session('error') }}</div>
             @endif
 
+            @if (session('admin_setup_link'))
+                <div class="alert alert-warning mb-3">
+                    <div class="fw-semibold mb-1">One-time password setup link</div>
+                    <div class="small mb-2">Click the field to select the link, then copy and share it privately with the school admin.</div>
+                    <input class="form-control form-control-sm" type="text" readonly
+                           value="{{ session('admin_setup_link') }}"
+                           aria-label="One-time school admin password setup link"
+                           onclick="this.select()">
+                </div>
+            @endif
+
             <div class="tabs-line mb-3">
                 @foreach (['all' => 'All', 'active' => 'Active', 'inactive' => 'Inactive', 'suspended' => 'Suspended', 'expiring' => 'Expiring'] as $key => $label)
                     <a href="{{ route('super-admin.schools', array_merge(request()->except('page'), ['tab' => $key])) }}"
@@ -145,7 +156,7 @@
                                             <form method="POST" action="{{ route('super-admin.schools.security-reset', $school) }}">
                                                 @csrf
                                                 <button type="submit" class="dropdown-item warn">
-                                                    <i class="bi bi-key-fill"></i>Security Reset
+                                                    <i class="bi bi-key-fill"></i>Generate Password Setup Link
                                                 </button>
                                             </form>
                                         </li>
@@ -253,7 +264,7 @@ function render() {
                 <li><a class="dropdown-item" href="#" data-login="${s.id}"><i class="bi bi-box-arrow-in-right"></i>Login to Dashboard</a></li>
                 <li><a class="dropdown-item" href="${editUrl}?edit=${s.id}"><i class="bi bi-pencil-square"></i>Edit Settings</a></li>
                 <li><hr class="dropdown-divider"></li>
-                <li><a class="dropdown-item warn" href="#" data-reset="${s.id}"><i class="bi bi-key-fill"></i>Security Reset</a></li>
+                <li><a class="dropdown-item warn" href="#" data-reset="${s.id}"><i class="bi bi-key-fill"></i>Generate Password Setup Link</a></li>
                 <li><hr class="dropdown-divider"></li>
                 <li><a class="dropdown-item danger" href="#" data-term="${s.id}"><i class="bi bi-trash3-fill"></i>Terminate Account</a></li>
             </ul></div></td></tr>`).join("");
@@ -268,7 +279,7 @@ $("#go").addEventListener("click", () => { page = 1; render(); });
 $("#rows").addEventListener("click", e => {
     const a = e.target.closest("[data-login],[data-reset],[data-term]"); if (!a) return; e.preventDefault();
     if (a.dataset.login) toast(`Opening ${find(a.dataset.login).name} dashboard…`);
-    if (a.dataset.reset) toast(`Security reset email sent to ${find(a.dataset.reset).email}`);
+    if (a.dataset.reset) toast(`Password setup link generated for ${find(a.dataset.reset).email}`);
     if (a.dataset.term) { const s = find(a.dataset.term); termId = s.id;
         $("#termText").innerHTML = `This permanently removes <b>${s.name}</b> and its database. This cannot be undone.`;
         $("#termInput").value = ""; $("#termOk").disabled = true; bootstrap.Modal.getOrCreateInstance($("#termModal")).show(); }

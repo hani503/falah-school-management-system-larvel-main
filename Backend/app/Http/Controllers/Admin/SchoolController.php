@@ -11,7 +11,6 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
-use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
@@ -133,6 +132,7 @@ class SchoolController extends Controller
                 'name' => trim($validated['admin_name']),
                 'email' => $adminEmail,
                 'password' => Hash::make(Str::password(16)),
+                'phone_number' => $validated['admin_phone'] ?? null,
             ]);
         }
 
@@ -159,24 +159,23 @@ class SchoolController extends Controller
             'subscription_expires_at' => $expiresAt->toDateString(),
         ]);
 
-        $setupLinkStatus = null;
+        $setupLink = null;
         if ($adminUser->wasRecentlyCreated) {
-            $setupLinkStatus = Password::sendResetLink(['email' => $adminUser->email]);
+            $setupLink = $this->makePasswordSetupLink($adminUser);
         }
 
-        if ($setupLinkStatus !== null && $setupLinkStatus !== Password::RESET_LINK_SENT) {
-            return redirect()
-                ->route('super-admin.schools')
-                ->with('error', "School \"{$school->name}\" was created, but its admin setup link could not be sent: ".__($setupLinkStatus));
-        }
-
-        $statusMessage = $setupLinkStatus === null
+        $statusMessage = $setupLink === null
             ? "School \"{$school->name}\" created and linked to existing admin account {$school->admin_email}."
-            : "School \"{$school->name}\" created. Admin password setup link sent to {$school->admin_email}.";
+            : "School \"{$school->name}\" created. Copy the admin password setup link below and share it with {$school->admin_email}.";
 
-        return redirect()
+        $redirect = redirect()
             ->route('super-admin.schools')
             ->with('status', $statusMessage);
+        if ($setupLink !== null) {
+            $redirect->with('admin_setup_link', $setupLink);
+        }
+
+        return $redirect;
     }
 
     public function edit(School $school): View
@@ -248,24 +247,17 @@ class SchoolController extends Controller
                 'name' => $school->admin_name,
                 'email' => Str::lower(trim($school->admin_email)),
                 'password' => Hash::make(Str::password(16)),
+                'phone_number' => $school->admin_phone,
             ]);
             $school->update(['admin_user_id' => $user->id]);
         }
 
-        if (Route::has('password.reset')) {
-            $status = Password::broker()->sendResetLink(['email' => $user->email]);
-            if ($status !== Password::RESET_LINK_SENT) {
-                return redirect()
-                    ->route('super-admin.schools')
-                    ->with('error', 'Could not send a security reset link: '.__($status));
-            }
-        } else {
-            Password::broker()->createToken($user);
-        }
+        $setupLink = $this->makePasswordSetupLink($user);
 
         return redirect()
             ->route('super-admin.schools')
-            ->with('status', "Security reset email prepared for {$school->admin_email}.");
+            ->with('status', "Copy the password setup link below and share it privately with {$school->admin_email}.")
+            ->with('admin_setup_link', $setupLink);
     }
 
     public function analytics(School $school): View
@@ -368,5 +360,17 @@ class SchoolController extends Controller
         } while ($exists);
 
         return $slug;
+    }
+
+    private function makePasswordSetupLink(User $user): string
+    {
+        $broker = Password::broker();
+        $broker->deleteToken($user);
+        $token = $broker->createToken($user);
+
+        return route('password.reset', [
+            'token' => $token,
+            'email' => $user->email,
+        ]);
     }
 }

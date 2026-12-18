@@ -97,7 +97,7 @@
                                        id="aEmail"
                                        name="admin_email"
                                        value="{{ old('admin_email', $school->admin_email) }}"
-                                       placeholder="Login credentials go to this address"
+                                       placeholder="School admin login email"
                                        required>
                                 <div class="invalid-feedback">@error('admin_email'){{ $message }}@else Enter a valid email. @enderror</div>
                             </div>
@@ -274,7 +274,7 @@
                 <aside class="sc-card side-card">
                     <h2><i class="bi bi-magic me-1"></i>What happens when you click create</h2>
                     <div class="side-item"><i class="bi bi-buildings-fill"></i><span><b>A new tenant is provisioned</b> — the school gets its own isolated space with a unique URL slug.</span></div>
-                    <div class="side-item"><i class="bi bi-person-fill-gear"></i><span><b>The admin account is created</b> with a secure generated password sent to the admin email.</span></div>
+                    <div class="side-item"><i class="bi bi-person-fill-gear"></i><span><b>The admin account is created</b> with a secure generated password. Copy the one-time setup link from the schools list and share it privately.</span></div>
                     <div class="side-item"><i class="bi bi-rocket-takeoff-fill"></i><span><b>The plan is activated</b> and the expiry date is set from the billing period you chose.</span></div>
                     <div class="side-item"><i class="bi bi-flower2"></i><span><b>Onboarding template (if chosen)</b> pre-fills classes, subjects, grades and fee types so the school starts ready-to-use.</span></div>
                     <div class="side-item"><i class="bi bi-file-earmark-text-fill"></i><span><b>An invoice is issued</b> (unless you choose "Don't bill now"), with any payment you received recorded against it.</span></div>

@@ -12,7 +12,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Schema;
 
-#[Fillable(['name', 'email', 'password', 'team_role', 'assigned_schools'])]
+#[Fillable(['name', 'email', 'password', 'team_role', 'assigned_schools', 'phone_number', 'timezone', 'bio'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
@@ -37,6 +37,7 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'assigned_schools' => 'array',
+            'timezone' => 'string',
         ];
     }
 
