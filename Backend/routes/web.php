@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\SchoolController;
 use App\Http\Controllers\Admin\SubscriptionPlanController;
 use App\Http\Controllers\Admin\TeamMemberController;
+use App\Http\Controllers\PublicSchoolController;
 use App\Http\Controllers\SchoolAdminController;
 use App\Http\Controllers\SuperAdminAuthController;
 use App\Http\Controllers\UserProfileController;
@@ -19,6 +20,9 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', function () {
     return view('home');
 })->name('home');
+
+Route::get('/schools/{school:slug}', [PublicSchoolController::class, 'show'])
+    ->name('schools.public');
 
 /*
 |--------------------------------------------------------------------------

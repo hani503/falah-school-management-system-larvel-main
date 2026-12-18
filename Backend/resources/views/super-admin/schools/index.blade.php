@@ -146,6 +146,13 @@
                                                 <i class="bi bi-box-arrow-in-right"></i>Login to Dashboard
                                             </a>
                                         </li>
+                                        @if ($school->status === 'active')
+                                            <li>
+                                                <a class="dropdown-item" href="{{ route('schools.public', $school->slug) }}" target="_blank" rel="noopener">
+                                                    <i class="bi bi-globe2"></i>Public Website
+                                                </a>
+                                            </li>
+                                        @endif
                                         <li>
                                             <a class="dropdown-item" href="{{ route('super-admin.schools.edit', $school) }}">
                                                 <i class="bi bi-pencil-square"></i>Edit Settings

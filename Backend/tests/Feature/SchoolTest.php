@@ -55,7 +55,8 @@ class SchoolTest extends TestCase
             ->assertSee(route('super-admin.schools.edit', $activeSchool))
             ->assertSee(route('super-admin.schools.analytics', $activeSchool))
             ->assertSee(route('super-admin.schools.backups', $activeSchool))
-            ->assertSee(route('super-admin.schools.dashboard', $activeSchool));
+            ->assertSee(route('super-admin.schools.dashboard', $activeSchool))
+            ->assertSee(route('schools.public', $activeSchool->slug));
 
         $this->get(route('super-admin.schools', ['tab' => 'active']))
             ->assertOk()
@@ -198,6 +199,31 @@ class SchoolTest extends TestCase
             ->assertSee('Super-admin preview')
             ->assertSee($school->name)
             ->assertSee(route('super-admin.schools.edit', $school));
+    }
+
+    public function test_active_school_has_a_public_website_and_inactive_school_is_hidden(): void
+    {
+        $activeSchool = School::factory()->create([
+            'name' => 'Sunrise Public School',
+            'slug' => 'sunrise-public-school',
+            'admin_email' => 'admin@sunrise.edu',
+            'admin_phone' => '+92 300 5550102',
+            'status' => 'active',
+        ]);
+        $inactiveSchool = School::factory()->create([
+            'status' => 'inactive',
+        ]);
+
+        $this->post(route('super-admin.logout'));
+
+        $this->get(route('schools.public', $activeSchool->slug))
+            ->assertOk()
+            ->assertSee('Sunrise Public School')
+            ->assertSee('admin@sunrise.edu')
+            ->assertSee('+92 300 5550102');
+
+        $this->get(route('schools.public', $inactiveSchool->slug))
+            ->assertNotFound();
     }
 
     public function test_validation_rejects_missing_plan_or_partial_payment_amount(): void
