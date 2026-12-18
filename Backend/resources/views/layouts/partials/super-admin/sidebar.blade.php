@@ -8,7 +8,7 @@
         ['type' => 'link', 'route' => 'super-admin.addons', 'label' => 'Plan Add-ons', 'icon' => 'puzzle'],
         ['type' => 'link', 'route' => 'super-admin.team', 'label' => 'Team', 'icon' => 'people-fill'],
         ['type' => 'link', 'route' => 'super-admin.billing', 'label' => 'Billing', 'icon' => 'credit-card-2-front'],
-        ['type' => 'link', 'route' => 'super-admin.templates', 'label' => 'Templates', 'icon' => 'file-earmark-richtext'],
+        ['type' => 'link', 'route' => 'super-admin.templates.index', 'label' => 'Templates', 'icon' => 'file-earmark-richtext'],
         ['type' => 'link', 'route' => 'super-admin.reports', 'label' => 'Reports', 'icon' => 'bar-chart-steps', 'chev' => true],
         ['type' => 'link', 'route' => 'super-admin.settings', 'label' => 'Settings', 'icon' => 'gear-wide-connected', 'chev' => true],
         ['type' => 'link', 'route' => 'super-admin.wallet', 'label' => 'Comms Wallet', 'icon' => 'wallet2', 'chev' => true],

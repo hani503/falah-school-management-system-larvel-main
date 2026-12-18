@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\SchoolController;
 use App\Http\Controllers\Admin\SubscriptionPlanController;
 use App\Http\Controllers\Admin\TeamMemberController;
+use App\Http\Controllers\Admin\TemplateController;
 use App\Http\Controllers\PublicSchoolController;
 use App\Http\Controllers\SchoolAdminController;
 use App\Http\Controllers\SuperAdmin\SchoolWebsiteController;
@@ -213,9 +214,10 @@ Route::middleware(['auth', 'super-admin'])->prefix('super-admin')->name('super-a
         return view('super-admin.billing.index');
     })->name('billing');
 
-    Route::get('/templates', function () {
-        return view('super-admin.templates.index');
-    })->name('templates');
+    Route::get('/templates', [TemplateController::class, 'index'])->name('templates.index');
+    Route::post('/templates', [TemplateController::class, 'store'])->name('templates.store');
+    Route::put('/templates/{template}', [TemplateController::class, 'update'])->name('templates.update');
+    Route::delete('/templates/{template}', [TemplateController::class, 'destroy'])->name('templates.destroy');
 
     Route::get('/reports', function () {
         return view('super-admin.reports.index');

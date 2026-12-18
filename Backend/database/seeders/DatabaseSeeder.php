@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
             SubscriptionPlanSeeder::class,
             SchoolSeeder::class,
             TeamMemberSeeder::class,
+            TemplateSeeder::class,
         ]);
     }
 }
